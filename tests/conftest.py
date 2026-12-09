@@ -9,7 +9,7 @@
 
 Los tests que necesitan los datos crudos (`data/crudo/`, que no se versiona) se saltan con un
 aviso cuando no están, en vez de caerse con FileNotFoundError: así la suite corre en un clon
-nuevo y en la integración continua.
+nuevo sin descargar nada.
 """
 
 from __future__ import annotations

@@ -79,7 +79,7 @@ def ultima_publicacion(repo: Path) -> str | None:
 def escribir_corte_anid(ahora: datetime) -> Path:
     """config/corte-anid.json: qué publicación de cada repo de ANID entró al corte.
 
-    Lo lee `scripts/vigilar-anid.py` (y la tarea semanal de GitHub) para saber si ANID publicó
+    Lo lee `scripts/vigilar-anid.py` para saber si ANID publicó
     algo después: compara estas fechas con el último commit de cada repo en GitHub.
     """
     repos = {

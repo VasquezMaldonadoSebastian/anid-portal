@@ -4,11 +4,9 @@ Uso: py -3.11 scripts/vigilar-anid.py [--informe ruta.md]
 
 Compara la fecha del último commit de cada repositorio de ANID-GITHUB con la publicación que
 entró a nuestro corte (`config/corte-anid.json`, que escribe `scripts/manifiesto.py`). Sólo usa
-la biblioteca estándar, para correr igual en la tarea semanal de GitHub y en un equipo cualquiera.
-Si existe GITHUB_TOKEN lo usa (evita el límite de consultas anónimas a la API).
+la biblioteca estándar. Si existe GITHUB_TOKEN lo usa (evita el límite de consultas anónimas).
 
-Sale con código 0 siempre que pueda consultar; escribe `hay_novedades=true|false` en
-$GITHUB_OUTPUT cuando corre en GitHub Actions.
+Sale con código 1 si hay publicaciones posteriores al corte y 0 si el corte está al día.
 """
 
 from __future__ import annotations
@@ -38,7 +36,7 @@ def ultimo_commit(repo: str) -> tuple[str, str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--informe", type=Path, help="escribe el detalle en Markdown (cuerpo del issue)")
+    parser.add_argument("--informe", type=Path, help="escribe el detalle y los pasos en Markdown")
     args = parser.parse_args()
 
     corte = json.loads(CORTE.read_text(encoding="utf-8"))
@@ -75,15 +73,14 @@ def main() -> int:
             "py -3.11 scripts/validar-modelo.py",
             "```",
             "",
-            "Si los cambios se explican, actualizar las cifras marcadas `corte`, commitear `outputs/` y cerrar este issue.",
+            "Si los cambios se explican, actualizar las cifras marcadas `corte`, commitear `outputs/`.",
         ]
         args.informe.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-            fh.write(f"hay_novedades={'true' if novedades else 'false'}\n")
     print(f"\n{len(novedades)} repositorio(s) con publicaciones posteriores al corte.")
-    return 0
+    if novedades:
+        print("Pasos para traerlas: README.md, sección «Cuando ANID publica un corte nuevo».")
+    return 1 if novedades else 0
 
 
 if __name__ == "__main__":

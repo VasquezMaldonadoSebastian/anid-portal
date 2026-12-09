@@ -52,9 +52,14 @@ py -3.11 scripts/verificar-render.py
 
 ## Cuando ANID publica un corte nuevo
 
-Una tarea semanal de GitHub (`.github/workflows/vigilar-anid.yml`) compara cada repositorio de
-ANID-GITHUB con la publicación que entró a nuestro corte (`config/corte-anid.json`) y, si hay algo
-nuevo, abre un issue con la etiqueta `corte-anid`. Para traerlo:
+Para saber si ANID publicó algo después de nuestro corte (compara cada repositorio de
+ANID-GITHUB con la publicación que entró al corte, guardada en `config/corte-anid.json`):
+
+```bash
+py -3.11 scripts/vigilar-anid.py          # "NUEVO" en los repos con publicaciones posteriores
+```
+
+Si hay novedades, para traerlas:
 
 ```bash
 bash scripts/refrescar-corte.sh          # descarga + manifiesto + config/corte-anid.json
