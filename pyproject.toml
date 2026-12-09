@@ -14,5 +14,8 @@ build-backend = "setuptools.build_meta"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not corte'"
 pythonpath = ["src"]
+markers = [
+    "corte: cifras exactas de un corte de ANID; cambian cuando ANID publica (correr con: pytest -m corte)",
+]
