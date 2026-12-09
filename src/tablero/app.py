@@ -12,14 +12,44 @@ Ninguna página lee los CSV crudos: consumen el modelo curado de `outputs/`.
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
 import streamlit as st
 
 RAIZ = Path(__file__).resolve().parents[2]
-if str(RAIZ / "src") not in sys.path:
-    sys.path.insert(0, str(RAIZ / "src"))
+SRC = RAIZ / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+# Módulos que otros importan por nombre: se recargan primero para que los demás vean la versión nueva.
+_PRIMERO = ("tablero.estilo", "tablero.relato", "tablero.datos")
+
+
+def codigo_al_dia() -> None:
+    """Recarga los módulos del proyecto si el código cambió desde la última ejecución.
+
+    Streamlit Community Cloud trae cada commit nuevo **sin reiniciar Python**: los módulos ya
+    importados (`tablero.estilo`, `modelo.…`) quedan en memoria con su versión anterior, y un
+    `from tablero.estilo import NOMBRE_NUEVO` falla con ImportError (pasó al publicar la Ficha).
+    La huella es la fecha de modificación de cada `.py` de `src/`; si cambió, se recargan en orden
+    de dependencias. En un proceso nuevo la primera recarga es inmediata y no cambia nada.
+    """
+    huella = tuple((str(a), a.stat().st_mtime_ns) for a in sorted(SRC.rglob("*.py")))
+    if getattr(sys, "_anid_portal_huella", None) == huella:
+        return
+    propios = [
+        n for n, m in list(sys.modules.items())
+        if n.split(".")[0] in ("homologacion", "modelo", "tablero")
+        and getattr(m, "__file__", None) and Path(m.__file__).resolve().is_relative_to(SRC)
+    ]
+    for nombre in sorted(propios, key=lambda n: (n not in _PRIMERO, _PRIMERO.index(n) if n in _PRIMERO else 0, n)):
+        importlib.reload(sys.modules[nombre])
+    sys._anid_portal_huella = huella
+
+
+codigo_al_dia()
 
 from tablero import estilo  # noqa: E402
 
