@@ -24,8 +24,11 @@ bash scripts/setup.sh
 # traer o actualizar el corte + manifiesto con sha256 y fecha
 bash scripts/refrescar-corte.sh
 
-# tests (165)
+# tests de reglas (138; los que necesitan data/crudo/ se saltan si no está)
 py -3.11 -m pytest tests/
+
+# acta del corte: 27 cifras exactas que cambian cuando ANID publica
+py -3.11 -m pytest tests/ -m corte
 
 # reglas de homologación contra el dato real -> docs/evidencia/
 py -3.11 scripts/cuadre_homologacion.py
@@ -46,6 +49,29 @@ py -3.11 scripts/verificar-render.py
 - Repositorio `VasquezMaldonadoSebastian/anid-portal`, rama `master`, **main file** `src/tablero/app.py`.
 - `outputs/*.parquet` + `outputs/_meta.json` (**4,1 MB**) se versionan a propósito: son lo único que consume el tablero (`src/tablero/datos.py`) y así la nube no tiene que regenerar el modelo (los CSV de `outputs/` y `data/crudo/` siguen fuera de git, la app no los lee).
 - Al reemplazar el corte: correr `py -3.11 scripts/construir-modelo.py` y commitear los parquet nuevos.
+
+## Cuando ANID publica un corte nuevo
+
+Para saber si ANID publicó algo después de nuestro corte (compara cada repositorio de
+ANID-GITHUB con la publicación que entró al corte, guardada en `config/corte-anid.json`):
+
+```bash
+py -3.11 scripts/vigilar-anid.py          # "NUEVO" en los repos con publicaciones posteriores
+```
+
+Si hay novedades, para traerlas:
+
+```bash
+bash scripts/refrescar-corte.sh          # descarga + manifiesto + config/corte-anid.json
+py -3.11 scripts/construir-modelo.py      # regenera outputs/
+py -3.11 scripts/comparar-cortes.py       # qué cambió fila por fila -> docs/evidencia/cambios-corte.md
+py -3.11 -m pytest tests/ -m corte        # qué cifras del acta se movieron
+py -3.11 scripts/validar-modelo.py
+```
+
+Si `comparar-cortes.py` explica los desvíos, se actualizan las cifras marcadas `corte` (lista en
+`tests/conftest.py`) y las del validador, y se commitea `outputs/`. Un desvío que el informe no
+explica es un bug del pipeline: no se actualiza la cifra, se investiga.
 
 ## Estructura
 
@@ -71,7 +97,8 @@ anid-portal/
 | `docs/datos.md` (perfilado) | ✅ Cerrado |
 | `src/homologacion/` | ✅ Fase 1 — 8 reglas, 145 tests |
 | Modelo curado | ✅ Fase 2 — 43/43 cifras de control |
-| Tablero (Streamlit) | ✅ Fase 3 — 22/22 del render · 162 tests |
+| Tablero (Streamlit) | ✅ Fase 3 — 28/28 del render |
+| Corte vigente | ✅ Publicación de ANID del 16-10-2026 · 138 reglas + 27 cifras del corte · 45/45 |
 | `@revisar` independiente | ⏳ Fase 4 |
 
 ## Documentación

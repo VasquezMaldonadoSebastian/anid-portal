@@ -112,7 +112,7 @@ def main() -> int:
         # H1/H2 territorio
         Chequeo("región sin clasificar", 0, int(pr["region"].eq("NO CLASIFICADO").sum())),
         Chequeo("filas con macrozona asignada", 49_014, int(pr["macrozona"].notna().sum())),
-        Chequeo("RM homologada", 27_212, int(pr["region"].eq("METROPOLITANA").sum())),
+        Chequeo("RM homologada", 27_213, int(pr["region"].eq("METROPOLITANA").sum())),
         Chequeo("Ñuble homologada", 57, int(pr["region"].eq("NUBLE").sum())),
         # H3 moneda y monto
         Chequeo("filas con monto en pesos válido", 46_551, int(pesos.sum())),
@@ -123,17 +123,17 @@ def main() -> int:
             int((~pesos & ~pr["moneda"].eq("EUROS")).sum()),
         ),
         Chequeo("filas en euros", 38, int(pr["moneda"].eq("EUROS").sum())),
-        Chequeo("RM 2020-2025: filas", 6_093, int(rm_periodo.sum())),
+        Chequeo("RM 2020-2025: filas", 6_094, int(rm_periodo.sum())),
         Chequeo(
             "RM 2020-2025: pesos",
-            1_160_514_000_000,
+            1_152_102_000_000,
             float(pr.loc[rm_periodo, "monto_clp"].sum()),
             tolerancia=1_000_000,
         ),
         Chequeo("país 2020-2025: filas", 11_395, int(periodo.sum())),
         Chequeo(
             "país 2020-2025: pesos",
-            2_095_227_000_000,
+            2_077_898_000_000,
             float(pr.loc[periodo, "monto_clp"].sum()),
             tolerancia=1_000_000,
         ),
@@ -149,7 +149,7 @@ def main() -> int:
             int(pr.loc[pesos & anio.eq(2026), "monto_clp_real"].notna().sum()),
         ),
         Chequeo(
-            "monto nominal del país (pesos)", 4_978_171_451_662, float(pr.loc[pesos, "monto_clp"].sum())
+            "monto nominal del país (pesos)", 4_960_841_930_916, float(pr.loc[pesos, "monto_clp"].sum())
         ),
         Chequeo(
             # una celda del corte viene como '2E+05': se interpreta tal cual y se cuenta, para que

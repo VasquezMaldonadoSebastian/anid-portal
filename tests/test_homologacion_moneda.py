@@ -81,7 +81,7 @@ def test_filas_sin_monto(historico) -> None:
 
 
 def test_monto_metropolitano_2020_2025(historico) -> None:
-    """RM: $1.160.514 millones en 6.093 filas (la cifra cambió al clasificar 'M$' como pesos)."""
+    """RM: $1.152.102 millones en 6.094 filas (publicación de ANID del 16-10-2026)."""
     hm = normalizar_montos(historico)
     hm["anno"] = hm["AGNO_FALLO"].astype(int)
     rm = hm[

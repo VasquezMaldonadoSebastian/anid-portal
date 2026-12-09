@@ -51,10 +51,10 @@ _REGION_A_MACROZONA: dict[str, str] = {
     "NO APLICA": "NO APLICA",
 }
 
-# Sumas de control medidas el 2026-10-09 sobre BDH_HISTORICA (49.014 filas)
+# Sumas de control sobre BDH_HISTORICA (49.014 filas), publicación de ANID del 2026-10-16
 CONTROL_HISTORICO: dict[str, int] = {
-    "RM": 27_212,
-    "CENTRO SUR": 7_138,
+    "RM": 27_213,
+    "CENTRO SUR": 7_137,
     "CENTRO": 6_082,
     "SUR": 4_803,
     "NORTE": 2_357,

@@ -9,6 +9,8 @@ Uso: py -3.11 scripts/manifiesto.py
 from __future__ import annotations
 
 import hashlib
+import json
+import subprocess
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -61,6 +63,36 @@ def contar_filas(ruta: Path) -> tuple[int | None, str | None]:
     except Exception as exc:  # noqa: BLE001
         print(f"    ! no se pudo contar {ruta.name}: {exc}", file=sys.stderr)
         return None, None
+
+
+def ultima_publicacion(repo: Path) -> str | None:
+    """Fecha del último commit del clon: es la publicación de ANID que trae este corte."""
+    try:
+        salida = subprocess.run(
+            ["git", "-C", str(repo), "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return salida.stdout.strip() or None
+
+
+def escribir_corte_anid(ahora: datetime) -> Path:
+    """config/corte-anid.json: qué publicación de cada repo de ANID entró al corte.
+
+    Lo lee `scripts/vigilar-anid.py` para saber si ANID publicó
+    algo después: compara estas fechas con el último commit de cada repo en GitHub.
+    """
+    repos = {
+        r.name: ultima_publicacion(r)
+        for r in sorted(p for p in CRUDO.iterdir() if p.is_dir() and (p / ".git").exists())
+    }
+    destino = RAIZ / "config" / "corte-anid.json"
+    destino.write_text(
+        json.dumps({"descargado": ahora.isoformat(timespec="minutes"), "repos": repos}, ensure_ascii=False, indent=2)
+        + "\n",
+        encoding="utf-8",
+    )
+    return destino
 
 
 def main() -> int:
@@ -145,6 +177,7 @@ def main() -> int:
     COPIA.write_text("\n".join(lineas) + "\n", encoding="utf-8")
     print(f"Manifiesto escrito: {DESTINO} ({n_csv} CSV, {filas_csv} filas; {n_xlsx} XLSX espejo)")
     print(f"Copia versionada: {COPIA}")
+    print(f"Publicaciones de ANID en el corte: {escribir_corte_anid(ahora)}")
     if discrepancias:
         for d in discrepancias:
             print(f"  ! CSV/XLSX difieren: {d}", file=sys.stderr)
