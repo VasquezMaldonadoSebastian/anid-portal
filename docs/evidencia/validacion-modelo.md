@@ -1,6 +1,6 @@
 # Validación del modelo curado (Fase 2)
 
-**Generado por** `scripts/validar-modelo.py` · **Corte:** 2026-10-09 12:39 (hora Chile) · **Deflactores:** Banco Mundial FP.CPI.TOTL (CHL) (base 2010, consulta 2026-10-09)
+**Generado por** `scripts/validar-modelo.py` · **Corte:** 2026-12-09 11:35 (hora Chile) · **Deflactores:** Banco Mundial FP.CPI.TOTL (CHL) (base 2010, consulta 2026-10-09)
 
 **Resultado: 45 de 45 cifras de control reproducidas.**
 
@@ -11,18 +11,18 @@
 | proyectos: pares (código. año) | 48.835 | 48.835 | OK |
 | región sin clasificar | 0 | 0 | OK |
 | filas con macrozona asignada | 49.014 | 49.014 | OK |
-| RM homologada | 27.212 | 27.212 | OK |
+| RM homologada | 27.213 | 27.213 | OK |
 | Ñuble homologada | 57 | 57 | OK |
 | filas con monto en pesos válido | 46.551 | 46.551 | OK |
 | filas sin monto en pesos | 2.425 | 2.425 | OK |
 | filas en euros | 38 | 38 | OK |
-| RM 2020-2025: filas | 6.093 | 6.093 | OK |
-| RM 2020-2025: pesos | 1.160.514.000.000 | 1.160.513.671.985.0 | OK |
+| RM 2020-2025: filas | 6.094 | 6.094 | OK |
+| RM 2020-2025: pesos | 1.152.102.000.000 | 1.152.101.761.239.0 | OK |
 | país 2020-2025: filas | 11.395 | 11.395 | OK |
-| país 2020-2025: pesos | 2.095.227.000.000 | 2.095.227.390.102.0 | OK |
+| país 2020-2025: pesos | 2.077.898.000.000 | 2.077.897.869.356.0 | OK |
 | montos reales calculados (años con IPC) | 44.973 | 44.973 | OK |
 | montos reales nulos en 2026 | 0 | 0 | OK |
-| monto nominal del país (pesos) | 4.978.171.451.662 | 4.978.171.451.662.0 | OK |
+| monto nominal del país (pesos) | 4.960.841.930.916 | 4.960.841.930.916.0 | OK |
 | filas con monto en notación científica | 1 | 1 | OK |
 | monto real 2025 = nominal 2025 × IPC(2010)/IPC(2025) | 304.895.634.922.644 | 304.895.634.922.6439 | OK |
 | colaboración: filas | 33.731 | 33.731 | OK |
@@ -46,11 +46,11 @@
 | colaboración: nombres con más de un RUT (ambiguos. no se adivinan) | 21 | 21 | OK |
 | dim institución: claves de proyectos presentes en la dimensión | 0 | 0 | OK |
 | agg_region: filas suman el hecho | 49.014 | 49.014 | OK |
-| agg_region: monto suma el hecho | 4.978.171.451.662.0 | 4.978.171.451.662.0 | OK |
+| agg_region: monto suma el hecho | 4.960.841.930.916.0 | 4.960.841.930.916.0 | OK |
 | agg_region: filas sin monto suman 2.425 pesos + 38 euros | 2.463 | 2.463 | OK |
 | agg_region: filas sin deflactor (2026 con monto) | 1.578 | 1.578 | OK |
 | agg_institucion: filas suman el hecho | 49.014 | 49.014 | OK |
-| agg_institucion: monto suma el hecho | 4.978.171.451.662.0 | 4.978.171.451.662.0 | OK |
+| agg_institucion: monto suma el hecho | 4.960.841.930.916.0 | 4.960.841.930.916.0 | OK |
 
 ## Tamaño de las tablas entregadas
 
@@ -63,17 +63,17 @@
 | `dim_institucion` | 6.094 |
 | `tasa_region` | 174 |
 | `agg_region` | 1.820 |
-| `agg_institucion` | 7.678 |
+| `agg_institucion` | 7.674 |
 | `agg_programa` | 1.119 |
 
 ## Metadatos del corte que alimenta el pie del tablero
 
 ```json
 {
-  "generado": "2026-10-09 14:05 (hora Chile)",
+  "generado": "2026-12-09 11:38 (hora Chile)",
   "corte": {
-    "fecha": "2026-10-09 12:39 (hora Chile)",
-    "sha256_manifiesto": "addab19a43c9b6d1c84ade6eb4cb53921dd0d7336da6f2b0f7d07c29009f86c4"
+    "fecha": "2026-12-09 11:35 (hora Chile)",
+    "sha256_manifiesto": "e08de9a42973104fadfa001e36517bc15ae37f004890ac39f50b261f4e74fd22"
   },
   "deflactores": {
     "fuente": "Banco Mundial FP.CPI.TOTL (CHL)",
@@ -92,7 +92,7 @@
     "dim_institucion": 6094,
     "tasa_region": 174,
     "agg_region": 1820,
-    "agg_institucion": 7678,
+    "agg_institucion": 7674,
     "agg_programa": 1119
   },
   "hecho": {

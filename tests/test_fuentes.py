@@ -66,4 +66,4 @@ def test_la_region_cruda_sigue_teniendo_mas_etiquetas_que_regiones() -> None:
     """Control de la regla R2: si alguien 'limpia' el crudo, esto avisa."""
     df = cargar("Historico-de-Proyectos-Adjudicados", "BDH_HISTORICA.csv")
     assert df["REGION_EJECUCION"].nunique() == 24
-    assert (df["REGION_EJECUCION"] == "REGION METROPOLITANA DE SANTIAGO").sum() == 878
+    assert (df["REGION_EJECUCION"] == "REGION METROPOLITANA DE SANTIAGO").sum() == 879

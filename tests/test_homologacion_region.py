@@ -55,11 +55,11 @@ def test_no_pierde_filas_en_el_historico(historico) -> None:
 
 
 def test_region_metropolitana_cuadra_despues_de_homologar(historico) -> None:
-    """Antes: 26.334 (una sola etiqueta). Después: 27.212 (las dos formas juntas)."""
+    """Antes: 26.334 (una sola etiqueta). Después: 27.213 (las dos formas juntas; 27.212 hasta el corte del 09-10-2026)."""
     crudo = historico["REGION_EJECUCION"]
     assert int((crudo == "REGION DE METROPOLITANA").sum()) == 26_334
-    assert int((crudo == "REGION METROPOLITANA DE SANTIAGO").sum()) == 878
-    assert int((crudo.map(homologar_region) == "METROPOLITANA").sum()) == 27_212
+    assert int((crudo == "REGION METROPOLITANA DE SANTIAGO").sum()) == 879
+    assert int((crudo.map(homologar_region) == "METROPOLITANA").sum()) == 27_213
 
 
 def test_nuble_con_dos_grafias_en_el_historico(historico) -> None:

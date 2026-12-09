@@ -125,8 +125,10 @@ CONTROL_SIN_MONTO = 2_425
 CONTROL_EN_EUROS = 38
 CONTROL_FILAS_PESOS = 46_563
 CONTROL_FILAS_SIN_ROTULO = 2_413
-# 2020-2025, sólo filas con rótulo en pesos y monto numérico: $1.160.514 millones (RM)
-CONTROL_RM_2020_2025_CLP = 1_160_514_000_000.0
-CONTROL_RM_2020_2025_FILAS = 6_093
+# 2020-2025, sólo filas con rótulo en pesos y monto numérico: $1.152.102 millones (RM).
+# Hasta el corte del 09-10-2026 eran $1.160.514 millones: el 16-10 ANID corrigió montos 2024
+# que venían multiplicados por 10 (InES Género, Fondo Gemini y otros; ver docs/evidencia/cambios-corte.md).
+CONTROL_RM_2020_2025_CLP = 1_152_102_000_000.0
+CONTROL_RM_2020_2025_FILAS = 6_094
 CONTROL_PERIODO_2020_2025_FILAS = 11_395
-CONTROL_NACIONAL_2020_2025_CLP = 2_095_227_000_000.0
+CONTROL_NACIONAL_2020_2025_CLP = 2_077_898_000_000.0

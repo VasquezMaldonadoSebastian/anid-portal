@@ -1,8 +1,8 @@
 {
-  "generado": "2026-10-09 14:05 (hora Chile)",
+  "generado": "2026-12-09 11:38 (hora Chile)",
   "corte": {
-    "fecha": "2026-10-09 12:39 (hora Chile)",
-    "sha256_manifiesto": "addab19a43c9b6d1c84ade6eb4cb53921dd0d7336da6f2b0f7d07c29009f86c4"
+    "fecha": "2026-12-09 11:35 (hora Chile)",
+    "sha256_manifiesto": "e08de9a42973104fadfa001e36517bc15ae37f004890ac39f50b261f4e74fd22"
   },
   "deflactores": {
     "fuente": "Banco Mundial FP.CPI.TOTL (CHL)",
@@ -21,7 +21,7 @@
     "dim_institucion": 6094,
     "tasa_region": 174,
     "agg_region": 1820,
-    "agg_institucion": 7678,
+    "agg_institucion": 7674,
     "agg_programa": 1119
   },
   "hecho": {

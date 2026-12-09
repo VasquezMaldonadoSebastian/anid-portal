@@ -1,6 +1,6 @@
 # Manifiesto del corte crudo
 
-**Fecha de descarga:** 2026-10-09 12:39 (hora Chile)
+**Fecha de descarga:** 2026-12-09 11:35 (hora Chile)
 **Directorio:** `data/crudo/`
 
 El CSV y el XLSX de cada base son **el mismo contenido en dos formatos** (verificado: mismos
@@ -23,8 +23,8 @@ formato se actualice y el otro no.
 | `FONDECYT-Abstracts` | `Abstract_Postdoctorado_2016_2025.xlsx` | xlsx | 2684 | 0.1 | `0c16f8c876a36c29` |
 | `FONDECYT-Abstracts` | `Abstract_Regular_2016_2025.csv` | csv | 5846 | 0.7 | `da29b81f283f3fcf` |
 | `FONDECYT-Abstracts` | `Abstract_Regular_2016_2025.xlsx` | xlsx | 5846 | 0.3 | `7253d68e737bfa6a` |
-| `Historico-de-Proyectos-Adjudicados` | `BDH_HISTORICA.csv` | csv | 49014 | 22.7 | `f7e1659b058d5101` |
-| `Historico-de-Proyectos-Adjudicados` | `BDH_HISTORICA.xlsx` | xlsx | 49014 | 8.8 | `3966b23a6720b8f6` |
+| `Historico-de-Proyectos-Adjudicados` | `BDH_HISTORICA.csv` | csv | 49014 | 22.7 | `15889e3d5420b930` |
+| `Historico-de-Proyectos-Adjudicados` | `BDH_HISTORICA.xlsx` | xlsx | 49014 | 8.8 | `52210e604198ccbc` |
 | `Historico-de-Proyectos-Adjudicados` | `BDH_PROYECTOS_MILENIO.csv` | csv | 136 | 0.1 | `14235d26873d8fa7` |
 | `Historico-de-Proyectos-Adjudicados` | `BDH_PROYECTOS_MILENIO.xlsx` | xlsx | 136 | 0.1 | `c0c05223a4c7b943` |
 | `Palabras_claves` | `BD_Palabras_claves_Becas.csv` | csv | 17245 | 2.3 | `037051b7ec694e5f` |
