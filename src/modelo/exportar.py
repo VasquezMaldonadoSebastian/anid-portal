@@ -6,6 +6,7 @@ Salidas:
 - `proyectos`, `colaboracion`, `postulaciones`, `becas`, `dim_institucion`, `tasa_region`
 - `agg_region`, `agg_institucion`, `agg_programa` (agregados que consume el tablero)
 - `_meta.json` con la fecha y el hash del corte, los conteos y la fuente de los deflactores
+- `fichas.json`: una ficha por territorio e institución (portada del tablero y exportación)
 
 `outputs/` está fuera de git: es reproducible desde `data/crudo/` con este comando.
 """
@@ -27,6 +28,7 @@ from .agregar import agrupar
 from .becas import construir_becas
 from .colaboracion import construir_colaboracion
 from .deflactores import cargar_deflactores
+from .fichas import construir_fichas, escribir_fichas
 from .instituciones import construir_dim_institucion, mapa_nombre_a_rut
 from .postulaciones import construir_postulaciones, tasa_global, tasa_por_region
 from .proyectos import construir_proyectos
@@ -198,4 +200,5 @@ def construir_todo(destino: Path | None = None) -> dict:
     (salida / "_meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    escribir_fichas(construir_fichas(proyectos, tasa_region, meta), salida / "fichas.json")
     return meta

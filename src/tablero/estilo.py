@@ -6,6 +6,8 @@ que el tablero se vea igual en las cinco vistas y para poder cambiarlo en un sit
 
 from __future__ import annotations
 
+import re
+
 import streamlit as st
 
 # ---------------------------------------------------------------- tokens
@@ -21,8 +23,14 @@ COLOR = {
     "alerta": "#B45309",  # avisos de alcance (unidad, moneda, corte)
     "aviso_fondo": "#FFFBEB",  # fondo de los avisos: token, no literal en el CSS
     "ok": "#047857",
+    "baja": "#B42318",  # variación negativa en la ficha (siempre con ▼ y signo, nunca sólo color)
     "serie": ["#00539B", "#00A0DF", "#7C3AED", "#B45309", "#047857", "#64748B"],
+    # ficha: la entidad elegida contra su referencia (par validado para daltonismo y contraste)
+    "foco": "#00539B",
+    "referencia": "#C2410C",
+    "contexto": "#B6BEC9",  # barras que no son la principal
 }
+OPACIDAD_FRANJA = 0.07  # el período elegido se marca con el color de foco, casi transparente
 
 TIPOGRAFIA = {
     "familia": '"Segoe UI", "Inter", system-ui, -apple-system, sans-serif',
@@ -69,6 +77,30 @@ _CSS = f"""
       font-size: {TIPOGRAFIA["cuerpo"]};
   }}
   .anid-pie {{ color: {COLOR["tinta_suave"]}; font-size: {TIPOGRAFIA["menudo"]}; }}
+  /* ficha */
+  .ficha-kicker {{ color: {COLOR["tinta_suave"]}; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; }}
+  .ficha-titulo {{ color: {COLOR["tinta"]}; font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 750;
+      letter-spacing: -0.02em; line-height: 1.05; margin: 0.35rem 0 0.2rem; }}
+  .ficha-tipo {{ color: {COLOR["tinta_suave"]}; font-size: 1rem; margin-bottom: 0.4rem; }}
+  .ficha-cifras {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: {COLOR["borde"]};
+      border: 1px solid {COLOR["borde"]}; border-radius: 14px; overflow: hidden; margin: 0.6rem 0 0.4rem; }}
+  .ficha-cifra {{ background: {COLOR["superficie"]}; padding: 0.9rem 1.1rem; }}
+  .ficha-cifra .et {{ color: {COLOR["tinta_suave"]}; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; }}
+  .ficha-cifra .v {{ color: {COLOR["tinta"]}; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.15; margin: 0.2rem 0 0.3rem; }}
+  .ficha-cifra .d {{ color: {COLOR["tinta_suave"]}; font-size: 0.82rem; }}
+  .ficha-cifra .sube {{ color: {COLOR["ok"]}; font-weight: 600; }}
+  .ficha-cifra .baja {{ color: {COLOR["baja"]}; font-weight: 600; }}
+  .ficha-cifra .igual {{ color: {COLOR["tinta_suave"]}; font-weight: 600; }}
+  .ficha-resumen {{ color: {COLOR["tinta_suave"]}; font-size: 1.12rem; line-height: 1.6; max-width: 66ch; }}
+  .ficha-resumen b {{ color: {COLOR["tinta"]}; }}
+  .ficha-num {{ color: {COLOR["foco"]}; font-weight: 700; font-size: 0.85rem; margin-top: 1.6rem;
+      padding-top: 1.4rem; border-top: 1px solid {COLOR["borde"]}; }}
+  .ficha-h2 {{ color: {COLOR["tinta"]}; font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 700;
+      line-height: 1.25; letter-spacing: -0.01em; margin: 0.3rem 0 0.6rem; max-width: 34ch; }}
+  @media (max-width: 720px) {{ .ficha-cifras {{ grid-template-columns: 1fr 1fr; }} }}
 </style>
 """
 
@@ -110,5 +142,27 @@ def tarjeta(etiqueta: str, valor: str, unidad: str = "") -> str:
     )
 
 
+def negritas(texto: str) -> str:
+    """`**x**` → `<b>x</b>`. Dentro de un bloque HTML, Streamlit no interpreta Markdown: sin esto
+    los avisos mostraban los asteriscos literales."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", texto)
+
+
 def aviso(texto: str) -> str:
-    return f'<div class="anid-aviso">{texto}</div>'
+    return f'<div class="anid-aviso">{negritas(texto)}</div>'
+
+
+def variacion(valor: float | None, unidad: str) -> str:
+    """Variación con flecha, signo y color: «▲ +12,6%» · «▼ -0,1 pts». El color nunca va solo."""
+    if valor is None or valor != valor:
+        return ""
+    umbral = 0.3 if unidad == "pts" else 2
+    clase = "igual" if abs(valor) < umbral else ("sube" if valor > 0 else "baja")
+    flecha = "●" if clase == "igual" else ("▲" if valor > 0 else "▼")
+    signo = "+" if valor > 0 else ""
+    sufijo = " pts" if unidad == "pts" else "%"
+    return f'<span class="{clase}">{flecha} {signo}{numero(valor, 1)}{sufijo}</span>'
+
+
+def cifra_ficha(etiqueta: str, valor: str, detalle: str) -> str:
+    return f'<div class="ficha-cifra"><div class="et">{etiqueta}</div><div class="v">{valor}</div><div class="d">{detalle}</div></div>'

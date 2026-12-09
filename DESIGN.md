@@ -16,7 +16,11 @@ mano**: si algo se ve mal en las cinco vistas, se arregla en un solo archivo.
 | `primario` | `#00539B` | azul institucional: barras principales, tema de Streamlit |
 | `acento` | `#00A0DF` | segunda serie (montos reales, instrumentos) |
 | `alerta` | `#B45309` | avisos de alcance (unidad, moneda, corte, año en curso) |
-| `ok` | `#047857` | reservado para estados positivos |
+| `ok` | `#047857` | variación positiva en la ficha (siempre con ▲ y signo) |
+| `baja` | `#B42318` | variación negativa en la ficha (siempre con ▼ y signo) |
+| `foco` | `#00539B` | la entidad elegida en la ficha (línea, punto, barra principal) |
+| `referencia` | `#C2410C` | la entidad con que se compara (línea, punto, marca vertical). Par `foco`/`referencia` validado: ΔE 21,6 con protanopía, contraste ≥ 3:1 |
+| `contexto` | `#B6BEC9` | barras que no son la principal |
 
 Tipografía: pila del sistema (`Segoe UI`, `Inter`, `system-ui`). Títulos 1,6 rem · subtítulos 1,05 rem
 · cuerpo 0,95 rem · texto menudo 0,8 rem. Los colores de serie son una lista fija y ordenada
@@ -31,6 +35,20 @@ Tipografía: pila del sistema (`Segoe UI`, `Inter`, `system-ui`). Títulos 1,6 r
   corte, y las filas del año en curso que quedan fuera.
 - **Tabla** (`st.dataframe` con `width="stretch"`): columnas monetarias con su unidad en el nombre
   («Monto nominal (pesos)» / «Monto real (pesos del año base)»), nunca un «Monto» a secas.
+
+## La ficha (portada)
+
+- **Cabecera**: antetítulo (período y corte), nombre de la entidad grande y su tipo; debajo, los controles
+  (entidad, comparar con, desde, hasta) y los atajos de período.
+- **Cuatro cifras** en una franja (`estilo.cifra_ficha`): proyectos, monto real, % del total nacional (o
+  promedio anual para Chile) y % liderado por mujeres, cada una con su variación contra el período
+  anterior de igual duración (`estilo.variacion`: flecha + signo + color, nunca color solo).
+- **Resumen** en prosa y **seis capítulos** numerados (`01 · Evolución` … `06 · Postulación y
+  adjudicación`), cada uno con un **título que afirma algo** escrito por `relato.py`. Tono descriptivo:
+  las frases dicen qué muestran las cifras, no califican (`tests/test_relato.py` lo vigila).
+- **Gráficos** (`graficos.py`, Altair con `theme=None`): un eje por gráfico; la serie completa
+  1982–2025 con el período elegido sombreado; la entidad en `foco` y la referencia en `referencia`;
+  etiquetas y tooltips ya formateados en chileno (Vega formatea en inglés).
 
 ## Reglas de presentación
 

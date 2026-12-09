@@ -70,7 +70,7 @@
 
 ```json
 {
-  "generado": "2026-12-09 11:38 (hora Chile)",
+  "generado": "2026-12-09 12:05 (hora Chile)",
   "corte": {
     "fecha": "2026-12-09 11:35 (hora Chile)",
     "sha256_manifiesto": "e08de9a42973104fadfa001e36517bc15ae37f004890ac39f50b261f4e74fd22"

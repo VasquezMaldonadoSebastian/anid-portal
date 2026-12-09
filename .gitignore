@@ -24,3 +24,4 @@ data/
 outputs/*
 !outputs/_meta.json
 !outputs/*.parquet
+!outputs/fichas.json

@@ -1,4 +1,4 @@
-"""Tests del tablero: que la app corra y que las cifras visibles sean las del modelo.
+"""Tests del Explorador: que la página corra y que las cifras visibles sean las del modelo.
 
 Se ejecuta la app real con `AppTest` (una sola vez por módulo: carga el hecho completo). El detalle
 de cada verificación queda en `docs/evidencia/render-tablero.md` vía `scripts/verificar-render.py`.
@@ -12,7 +12,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 RAIZ = Path(__file__).resolve().parents[1]
-APP = RAIZ / "src" / "tablero" / "app.py"
+APP = RAIZ / "src" / "tablero" / "paginas" / "explorador.py"
 SALIDA = RAIZ / "outputs"
 
 
