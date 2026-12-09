@@ -18,6 +18,13 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 
 ## Cambios
 
+### v0.7.0 (2026-12-09) — Ficha universal como portada + exportador de fichas
+- **La app tiene dos páginas** (`st.navigation`, arriba): **Ficha** (portada nueva) y **Explorador** (el tablero de siempre, intacto, ahora en `paginas/explorador.py`).
+- **Ficha**: cualquier territorio o institución (país, 6 macrozonas, 16 regiones, 87 instituciones con ≥15 proyectos desde 1982), con referencia y período a elección. Cuatro cifras con variación contra el período anterior de igual duración, un resumen y seis capítulos cuyos títulos escribe `src/tablero/relato.py` desde las cifras, en tono descriptivo. Clic en una barra del capítulo 04 abre esa ficha; la URL guarda la selección (`?e=…&ref=…&d=…&h=…`).
+- **`outputs/fichas.json`** (0,33 MB, versionado): `src/modelo/fichas.py` lo arma desde el hecho; lo escriben `construir-modelo.py` y `scripts/exportar-fichas.py` (este último sin datos crudos). Es la exportación para otros portales.
+- `estilo.py`: tokens `foco`/`referencia`/`contexto`/`baja`, componentes de la ficha y **arreglo de los asteriscos visibles** en los avisos (`**x**` dentro de HTML ahora es `<b>x</b>`).
+- Tests nuevos: `test_relato.py` (las fichas cuadran con `proyectos.parquet` y `tasa_region.parquet`; las frases llevan las cifras y no califican) y `test_ficha.py` (la página corre con cualquier entidad en un período de un año, abre desde la URL y no se rompe con una URL inválida). La verificación del render suma los chequeos de la Ficha.
+
 ### v0.6.0 (2026-12-09) — Corte del 16-10 y tests que no se rompen con cada corte
 - **Corte nuevo**: el 16-10-2026 ANID corrigió el histórico («Ajustes en registros de adjudicación y montos»). 29 montos cambian —varios 2024 venían multiplicados por 10: cuatro InES Género de ~$4.168 millones pasan a ~$417 millones y seis Fondo Gemini de ~$698 a ~$70 millones— y 4 códigos de Fondo Gemini 2023 se recodifican (uno pasa del Maule a la RM). El monto nominal del país baja **$17.329 millones**. Detalle en `docs/evidencia/cambios-corte.md`.
 - **Dos familias de tests**: `pytest` a secas corre sólo **reglas** (138, siempre verdes si el código está bien); las 27 cifras exactas de un corte llevan la marca `corte` (lista única en `tests/conftest.py`) y se corren con `pytest -m corte`. Sin `data/crudo/`, los tests que lo necesitan se saltan con aviso (130 pasan, 8 saltados) en vez de caerse.
@@ -77,6 +84,7 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 | 2026-10-09 | **Alcance completo**: territorial + red de colaboración + embudo de postulaciones + ficha de institución | ≈20 h de trabajo; incluye los abstracts FONDECYT |
 | 2026-10-09 | **Montos**: nominales en la ficha de institución y reales (UF/IPC) en la serie temporal | Requiere tabla de deflactores anuales con fuente citada (Tarea 2.6) |
 | 2026-10-09 | Las **1.591 filas con fallo 2026** quedan filtrables pero **apagadas por defecto**, con aviso en el pie | No contaminan los totales por defecto ni desaparecen del tablero |
+| 2026-12-09 | **Portada = Ficha universal** (prototipo aprobado tras descartar una tesis narrativa fija): el tablero sirve para cualquier región, zona o institución, con textos descriptivos generados desde las cifras | El Explorador queda como segunda página; `fichas.json` se versiona y sirve como exportación |
 | 2026-12-09 | **GitHub sólo guarda el repositorio**: sin GitHub Actions; tests y vigilancia de ANID corren en local; el tablero se despliega en Streamlit Community Cloud desde `master` | Todo flujo automático nuevo se diseña como script local, no como workflow |
 | 2026-10-09 | **Deflactores del Banco Mundial** (`FP.CPI.TOTL`, IPC anual de Chile, base 2010) en vez de `mindicador.cl` | Serie completa 1980→2025, citable y reproducible con una URL; la UF por año llegaba incompleta |
 | 2026-10-09 | El modelo **nunca busca por etiqueta después de un `groupby`** (regla R9) | El entorno rompe esa búsqueda de forma intermitente y en silencio; toda agregación pasa por `src/modelo/agregar.py` |

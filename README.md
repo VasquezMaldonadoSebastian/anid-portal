@@ -4,10 +4,13 @@ Tablero de la cartera de **proyectos adjudicados por ANID** (ex CONICYT, 1982→
 
 ## ¿Qué incluye?
 
+- **Ficha** (portada del tablero) — cualquier territorio o institución: el país, una macrozona, una región o una de las 87 instituciones con historia suficiente. Se elige con qué compararla y el período; las cifras y los títulos de cada capítulo se escriben solos, en tono descriptivo. La URL guarda la selección para compartirla.
+- **`outputs/fichas.json`** — las mismas fichas para cualquier otro portal (DataMacroSur, el sitio de una universidad, un gobierno regional), sin Python: `py -3.11 scripts/exportar-fichas.py`.
+
 - **Capa cruda** — los 8 repos descargados en `data/crudo/` (293.629 filas / 77 MB de CSV), sin versionar.
 - **Homologación** — reglas de normalización de región, moneda, subdirección, tipo de beneficiario y roles institucionales, con tests (Fase 1 ✅).
 - **Modelo curado** — `proyectos` (49.014 filas), `colaboracion`, `postulaciones`, `becas`, `dim_institucion` y 4 agregados, con unidad de conteo declarada por métrica y **43 cifras de control** en verde (Fase 2 ✅).
-- **Tablero** — app Streamlit con vistas territorial, ranking, serie temporal, red de colaboración, embudo y ficha de institución (Fase 3).
+- **Explorador** — la página con todos los filtros: vistas territorial, ranking, serie temporal, red de colaboración, embudo y ficha de institución (Fase 3).
 
 ## Requisitos
 
@@ -47,7 +50,7 @@ py -3.11 scripts/verificar-render.py
 ## Despliegue (Streamlit Community Cloud)
 
 - Repositorio `VasquezMaldonadoSebastian/anid-portal`, rama `master`, **main file** `src/tablero/app.py`.
-- `outputs/*.parquet` + `outputs/_meta.json` (**4,1 MB**) se versionan a propósito: son lo único que consume el tablero (`src/tablero/datos.py`) y así la nube no tiene que regenerar el modelo (los CSV de `outputs/` y `data/crudo/` siguen fuera de git, la app no los lee).
+- `outputs/*.parquet` + `outputs/_meta.json` + `outputs/fichas.json` (**4,6 MB**) se versionan a propósito: son lo único que consume el tablero y así la nube no tiene que regenerar el modelo (los CSV de `outputs/` y `data/crudo/` siguen fuera de git, la app no los lee).
 - Al reemplazar el corte: correr `py -3.11 scripts/construir-modelo.py` y commitear los parquet nuevos.
 
 ## Cuando ANID publica un corte nuevo
@@ -79,7 +82,7 @@ explica es un bug del pipeline: no se actualiza la cifra, se investiga.
 anid-portal/
 ├── data/crudo/     → clones de los 8 repos (gitignored, 137 MB)
 ├── outputs/        → modelo curado: parquet + csv + _meta.json (gitignored, se regenera)
-├── src/            → homologacion/ (Fase 1), modelo/ (Fase 2) y tablero/ (Fase 3)
+├── src/            → homologacion/ (Fase 1), modelo/ (Fase 2) y tablero/ (Fase 3: app.py, paginas/, relato.py, graficos.py)
 ├── tests/          → tests de normalización, del agregador, del contrato de medidas y del tablero
 ├── scripts/        → setup, corte, manifiesto, modelo, validador y verificación del render
 ├── config/         → default.yaml (trackeado) + deflactores.csv (IPC, trackeado) + local.yaml (ignorado)

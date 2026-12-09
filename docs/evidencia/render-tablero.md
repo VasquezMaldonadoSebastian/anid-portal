@@ -1,8 +1,8 @@
 # Verificación del render del tablero (Fase 3)
 
-**Generado por** `scripts/verificar-render.py` (ejecuta `src/tablero/app.py` con `streamlit.testing.v1.AppTest`; el navegador de este entorno bloquea `localhost`).
+**Generado por** `scripts/verificar-render.py` (ejecuta las páginas de `src/tablero/` con `streamlit.testing.v1.AppTest`; el navegador de este entorno bloquea `localhost`).
 
-**Resultado: 28 de 28 verificaciones en verde.**
+**Resultado: 38 de 38 verificaciones en verde.**
 
 | Verificación | Resultado | Detalle |
 |---|---|---|
@@ -34,3 +34,13 @@
 | el filtro de instrumento acota los totales | OK | sin filtro=47244 · con REGULAR=19271 |
 | el filtro de instrumento queda aplicado en el panel | OK |  |
 | el aviso de multirregionalidad sobrevive al filtro territorial | OK | con la institución=True · al filtrar región=True |
+| el enrutador abre la Ficha como portada | OK |  |
+| ficha: corre sin excepción | OK |  |
+| ficha: abre en Chile, 2016–2025 | OK |  |
+| ficha: tarjeta de proyectos del país = fichas.json | OK | 19.493 |
+| ficha: seis capítulos con título | OK | ANID adjudicó en promedio 1.949 proyectos al año entre 2016 y 2025. · Ciencias naturales es el área con más proyectos: 36% del total. · FONDECYT concentra el 64% de sus proyectos. · La Universidad de Chile ejecuta el 15% de los proyectos, seguida de la Pontificia Universidad Católica de Chile (13%). |
+| ficha: al elegir una región se compara con el país | OK |  |
+| ficha: el título de áreas es el que calcula relato.py | OK | Ciencias agrícolas pesa 13,1 puntos más que en Chile (21% contra 8%). |
+| ficha: la referencia cambia las frases | OK |  |
+| ficha: una institución dice dónde ejecuta y que no hay tasa | OK | El 98% de sus proyectos se ejecuta en La Araucanía, con presencia en 8 regiones en el período. |
+| ficha: el período se refleja en la URL | OK | {'e': 'i:RUT:87912900-1', 'ref': 'm:SUR', 'd': '2021', 'h': '2025'} |

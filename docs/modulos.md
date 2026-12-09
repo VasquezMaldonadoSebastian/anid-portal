@@ -35,7 +35,8 @@ moneda.
 | `postulaciones.py` | embudo: 139.517 filas, adjudicado/no adjudicado y tasa por región | `construir_postulaciones()`, `tasa_global()`, `tasa_por_region()` |
 | `becas.py` | becas 2015-2025 (19.288 filas), sin nombres: la fuente trae personas y el modelo no las versiona | `construir_becas()` |
 | `agregar.py` | **agregación por arrays** (`np.lexsort` + `iloc`), nunca búsqueda por etiqueta tras un `groupby` | `agrupar()`, `ordenar_por()` |
-| `exportar.py` | escribe las 9 tablas en parquet + csv y el `_meta.json` con las medidas del hecho | `construir_todo()`, `_agregar()`, `MEDIDAS` |
+| `exportar.py` | escribe las 9 tablas en parquet + csv, el `_meta.json` con las medidas del hecho y `fichas.json` | `construir_todo()`, `_agregar()`, `MEDIDAS` |
+| `fichas.py` | una ficha por entidad (país, 6 macrozonas, 16 regiones, instituciones con ≥15 proyectos): series anuales de proyectos, monto real, sexo, áreas, programas, instituciones/regiones y tasa → `outputs/fichas.json` | `construir_fichas()`, `escribir_fichas()` |
 
 `agregar.py` existe por una trampa medida en este entorno (pandas 2.3.3 + numpy 2.4.6): ver la regla
 R9 de `AGENTS.md` y `docs/modelo.md`.
@@ -44,9 +45,13 @@ R9 de `AGENTS.md` y `docs/modelo.md`.
 
 | Módulo | Propósito |
 |---|---|
-| `app.py` | filtros en cascada del panel, las 5 pestañas y los avisos permanentes del pie |
+| `app.py` | enrutador: página **Ficha** (portada) y página **Explorador** (`st.navigation`, arriba) |
+| `paginas/ficha.py` | la ficha de cualquier territorio o institución: referencia, período, cifras, resumen y 6 capítulos; la selección vive en la URL |
+| `paginas/explorador.py` | filtros en cascada del panel, las 5 pestañas y los avisos permanentes del pie (el tablero original) |
+| `relato.py` | cifras de una entidad en un período y las frases que las cuentan (puras, sin Streamlit; tono descriptivo) |
+| `graficos.py` | gráficos Altair de la ficha: líneas con el período sombreado, puntos pareados y barras con marca de referencia |
 | `datos.py` | carga `outputs/` (nunca los CSV crudos), filtra, mide la selección y arma la ficha |
-| `estilo.py` | tokens únicos de color, tipografía, unidades y componentes (tarjeta, aviso) |
+| `estilo.py` | tokens únicos de color, tipografía, unidades y componentes (tarjeta, aviso, cifra de la ficha, variación) |
 | `vistas/territorial.py` | panorama por macrozona y región, con la unidad de conteo elegible |
 | `vistas/institucional.py` | ranking con la cola larga declarada y concentración del top visible |
 | `vistas/serie.py` | serie anual con interruptor nominal / real |
@@ -61,9 +66,12 @@ R9 de `AGENTS.md` y `docs/modelo.md`.
 | `manifiesto.py` | cuenta filas de cada base (13 CSV) y deja `docs/evidencia/manifiesto-corte.md` |
 | `cuadre_homologacion.py` | mide las reglas de homologación contra el dato real |
 | `deflactores.py` | baja el IPC del Banco Mundial a `config/deflactores.csv` |
-| `construir-modelo.py` | `data/crudo/` → `outputs/` |
+| `construir-modelo.py` | `data/crudo/` → `outputs/` (incluye `fichas.json`) |
+| `exportar-fichas.py` | `outputs/*.parquet` → `outputs/fichas.json`, sin datos crudos: la ficha para cualquier otro portal |
+| `comparar-cortes.py` | qué cambió ANID entre dos cortes, fila por fila → `docs/evidencia/cambios-corte.md` |
+| `vigilar-anid.py` | ¿publicó ANID algo después de nuestro corte? (compara con `config/corte-anid.json`) |
 | `validar-modelo.py` | 45 cifras de control → `docs/evidencia/validacion-modelo.md` |
-| `verificar-render.py` | ejecuta la app con `AppTest` y verifica el render → `docs/evidencia/render-tablero.md` |
+| `verificar-render.py` | ejecuta la Ficha y el Explorador con `AppTest` y verifica el render → `docs/evidencia/render-tablero.md` |
 
 ## `tests/`
 

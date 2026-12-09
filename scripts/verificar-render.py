@@ -18,7 +18,9 @@ import pandas as pd
 from streamlit.testing.v1 import AppTest
 
 RAIZ = Path(__file__).resolve().parents[1]
-APP = RAIZ / "src" / "tablero" / "app.py"
+APP = RAIZ / "src" / "tablero" / "paginas" / "explorador.py"
+FICHA = RAIZ / "src" / "tablero" / "paginas" / "ficha.py"
+ENRUTADOR = RAIZ / "src" / "tablero" / "app.py"
 DESTINO = RAIZ / "docs" / "evidencia" / "render-tablero.md"
 
 
@@ -251,7 +253,7 @@ def main() -> int:
 
     # el aviso de multirregionalidad no se pierde cuando se filtra por región (es cuando importa)
     app.multiselect(key="f_institucion").select("RUT:81494400-K").run()
-    aviso_con_institucion = "regiones**" in textos(app)
+    aviso_con_institucion = "regiones</b>" in textos(app) or "regiones**" in textos(app)
     app.multiselect(key="f_region").select("ANTOFAGASTA").run()
     aviso_con_region = "17 regiones" in textos(app)
     resultados.append(
@@ -264,6 +266,8 @@ def main() -> int:
     app.multiselect(key="f_region").unselect("ANTOFAGASTA").run()
     app.multiselect(key="f_institucion").unselect("RUT:81494400-K").run()
 
+    verificar_ficha(resultados)
+
     escribir(resultados, app)
     ok = sum(1 for r in resultados if r["ok"])
     print(f"{ok}/{len(resultados)} verificaciones del render en verde")
@@ -274,12 +278,55 @@ def main() -> int:
     return 0 if ok == len(resultados) else 1
 
 
+def titulos_ficha(app: AppTest) -> list[str]:
+    """Los títulos de capítulo de la ficha, en orden (texto dentro de `ficha-h2`)."""
+    return [re.sub(r"<[^>]+>", "", m.value.split('ficha-h2">', 1)[1]) for m in app.markdown if 'ficha-h2">' in m.value]
+
+
+def verificar_ficha(resultados: list[dict]) -> None:
+    """La portada (Ficha): corre, cambia con la selección y sus frases salen de `outputs/fichas.json`."""
+    import json  # noqa: PLC0415
+
+    sys.path.insert(0, str(RAIZ / "src"))
+    from tablero import relato  # noqa: PLC0415
+
+    F = relato.Fichas(json.loads((RAIZ / "outputs" / "fichas.json").read_text(encoding="utf-8")))
+    enrutador = AppTest.from_file(str(ENRUTADOR), default_timeout=300).run()
+    resultados.append(chequear("el enrutador abre la Ficha como portada", not enrutador.exception
+                               and any("ficha-titulo" in m.value for m in enrutador.markdown), str(enrutador.exception or "")))
+
+    ficha = AppTest.from_file(str(FICHA), default_timeout=300).run()
+    resultados.append(chequear("ficha: corre sin excepción", not ficha.exception, str(ficha.exception or "")))
+    contenido = textos(ficha)
+    resultados.append(chequear("ficha: abre en Chile, 2016–2025", ">Chile<" in contenido and "2016–2025" in contenido))
+    proyectos_pais = relato.numero(F.proyectos("pais", 2016, 2025))
+    resultados.append(chequear("ficha: tarjeta de proyectos del país = fichas.json", f'<div class="v">{proyectos_pais}</div>' in contenido, proyectos_pais))
+    resultados.append(chequear("ficha: seis capítulos con título", len(titulos_ficha(ficha)) == 6, " · ".join(titulos_ficha(ficha))[:300]))
+
+    ficha.selectbox(key="f_e").set_value("r:ARAUCANIA").run()
+    esperado = relato.titulo_areas(F, "r:ARAUCANIA", "pais", 2016, 2025)
+    resultados.append(chequear("ficha: al elegir una región se compara con el país", ficha.session_state.f_ref == "pais"))
+    resultados.append(chequear("ficha: el título de áreas es el que calcula relato.py", esperado in titulos_ficha(ficha), esperado))
+
+    ficha.selectbox(key="f_ref").set_value("m:SUR").run()
+    resultados.append(chequear("ficha: la referencia cambia las frases", "Macrozona Sur" in " ".join(titulos_ficha(ficha))))
+
+    ufro = next(i for i in F.ids("institucion") if F.datos["instituciones"].get(i[2:]) == "UNIVERSIDAD DE LA FRONTERA")
+    ficha.selectbox(key="f_e").set_value(ufro).run()
+    titulos = titulos_ficha(ficha)
+    resultados.append(chequear("ficha: una institución dice dónde ejecuta y que no hay tasa",
+                               "se ejecuta en" in titulos[3] and "sólo existe para territorios" in titulos[5], titulos[3][:120]))
+
+    ficha.selectbox(key="f_d").set_value(2021).run()
+    resultados.append(chequear("ficha: el período se refleja en la URL", ficha.query_params.get("d") in (["2021"], "2021"), str(ficha.query_params)))
+
+
 def escribir(resultados: list[dict], app: AppTest) -> None:
     ok = sum(1 for r in resultados if r["ok"])
     lineas = [
         "# Verificación del render del tablero (Fase 3)",
         "",
-        "**Generado por** `scripts/verificar-render.py` (ejecuta `src/tablero/app.py` con "
+        "**Generado por** `scripts/verificar-render.py` (ejecuta las páginas de `src/tablero/` con "
         "`streamlit.testing.v1.AppTest`; el navegador de este entorno bloquea `localhost`).",
         "",
         f"**Resultado: {ok} de {len(resultados)} verificaciones en verde.**",
