@@ -18,6 +18,16 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 
 ## Cambios
 
+### v0.8.0 (2026-12-10) — Explorador rediseñado con el lenguaje de la Ficha
+- El Explorador deja de ser el tablero de octubre: filtros arriba (macrozona, región acotada a la macrozona, subdirección, programa, años, 2026) que viven en la URL, cuatro cifras y cinco pestañas —territorio, instituciones, evolución, colaboración, postulaciones— con títulos escritos desde las cifras por `src/tablero/explorar.py`, gráficos Altair con tooltip (clic en región o macrozona filtra), tablas ordenables con descarga CSV y un solo «Cómo leer».
+- Una sola unidad visible (proyectos) y totales medidos directo sobre la selección: las reglas D19 (filtro que no filtra) y D20 (doble conteo) quedan cubiertas por la verificación del render.
+- Sale la pestaña «Ficha de institución» (la cubre la Ficha) y se borran `src/tablero/vistas/` y las funciones de `datos.py` que sólo usaban.
+- `graficos.py`: barras con formato, línea de referencia y selección; ejes en formato chileno; el alto pedido es el del área de datos (con pocas barras se aplastaba).
+- Tests: `test_explorar.py` (cálculos contra el modelo) y `test_tablero.py` reescrito para el Explorador nuevo; la verificación del render pasa a 30 chequeos (20 del Explorador, 10 de la Ficha).
+
+### v0.7.1 (2026-12-09) — Arreglo: ImportError de la Ficha en Streamlit Cloud
+- Streamlit Cloud trae cada commit sin reiniciar Python y quedaban módulos viejos en memoria; `app.py` recarga los módulos del proyecto cuando cambia la huella de `src/*.py`.
+
 ### v0.7.0 (2026-12-09) — Ficha universal como portada + exportador de fichas
 - **La app tiene dos páginas** (`st.navigation`, arriba): **Ficha** (portada nueva) y **Explorador** (el tablero de siempre, intacto, ahora en `paginas/explorador.py`).
 - **Ficha**: cualquier territorio o institución (país, 6 macrozonas, 16 regiones, 87 instituciones con ≥15 proyectos desde 1982), con referencia y período a elección. Cuatro cifras con variación contra el período anterior de igual duración, un resumen y seis capítulos cuyos títulos escribe `src/tablero/relato.py` desde las cifras, en tono descriptivo. Clic en una barra del capítulo 04 abre esa ficha; la URL guarda la selección (`?e=…&ref=…&d=…&h=…`).

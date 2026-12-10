@@ -10,7 +10,7 @@ Tablero de la cartera de **proyectos adjudicados por ANID** (ex CONICYT, 1982→
 - **Capa cruda** — los 8 repos descargados en `data/crudo/` (293.629 filas / 77 MB de CSV), sin versionar.
 - **Homologación** — reglas de normalización de región, moneda, subdirección, tipo de beneficiario y roles institucionales, con tests (Fase 1 ✅).
 - **Modelo curado** — `proyectos` (49.014 filas), `colaboracion`, `postulaciones`, `becas`, `dim_institucion` y 4 agregados, con unidad de conteo declarada por métrica y **43 cifras de control** en verde (Fase 2 ✅).
-- **Explorador** — la página con todos los filtros: vistas territorial, ranking, serie temporal, red de colaboración, embudo y ficha de institución (Fase 3).
+- **Explorador** — todos los proyectos con filtros que se combinan (macrozona, región, subdirección, programa, años): territorio, instituciones, evolución, colaboración y postulaciones, cada pestaña con un título escrito desde las cifras, tablas con descarga CSV y los filtros en la URL.
 
 ## Requisitos
 
