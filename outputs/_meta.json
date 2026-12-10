@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-10 15:40 (hora Chile)",
+  "generado": "2026-12-10 15:57 (hora Chile)",
   "corte": {
     "fecha": "2026-12-09 11:35 (hora Chile)",
     "sha256_manifiesto": "e08de9a42973104fadfa001e36517bc15ae37f004890ac39f50b261f4e74fd22"
@@ -18,17 +18,17 @@
     "colaboracion": 33731,
     "postulaciones": 139517,
     "becas": 19288,
-    "dim_institucion": 6094,
+    "dim_institucion": 6093,
     "tasa_region": 174,
     "agg_region": 1820,
-    "agg_institucion": 7674,
+    "agg_institucion": 7672,
     "agg_programa": 1119
   },
   "hecho": {
     "filas": 49014,
     "codigos": 48707,
     "pares_codigo_anio": 48835,
-    "instituciones_clave": 1707,
+    "instituciones_clave": 1706,
     "instituciones_homonimas": 21,
     "montos_en_notacion_cientifica": 1
   },

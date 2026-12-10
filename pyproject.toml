@@ -1,15 +1,31 @@
 [project]
 name = "anid-portal"
-version = "0.1.0"
-description = "Tablero de la cartera de proyectos adjudicados por ANID: homologación de 9 bases públicas, modelo curado con deflactores y app Streamlit."
+version = "0.8.1"
+description = "Tablero de los proyectos adjudicados por ANID para cualquier territorio o institución: homologación de los repositorios públicos de ANID-GITHUB, modelo curado con deflactores y app Streamlit (Ficha y Explorador)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = []
+# Mismas versiones que requirements.txt (Streamlit Community Cloud instala desde ese archivo).
+dependencies = [
+    "pandas==2.3.3",
+    "numpy>=2.0",
+    "openpyxl==3.1.5",
+    "streamlit>=1.58",
+    "pyarrow>=17",
+    "altair>=5",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-cov"]
 
+[project.urls]
+Tablero = "https://dashboardanid.streamlit.app/"
+Repositorio = "https://github.com/VasquezMaldonadoSebastian/anid-portal"
+Datos = "https://github.com/ANID-GITHUB"
+
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.pytest.ini_options]

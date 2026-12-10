@@ -85,3 +85,13 @@ def test_colisiones_se_reportan(colaboracion) -> None:
     # el reporte trae el detalle para decidir, no solo el número
     assert set(col["rut_con_varios_nombres"].columns) >= {"_rut", "nombres", "n_nombres"}
     assert col["rut_con_varios_nombres"]["n_nombres"].iloc[0] >= 2
+
+
+def test_universidad_austral_es_la_uach() -> None:
+    """«UNIVERSIDAD AUSTRAL» (nombre truncado del histórico 2022) toma la clave de la UACh."""
+    from modelo.instituciones import resolver_clave
+
+    mapa = {"UNIVERSIDAD AUSTRAL DE CHILE": "81380500-6"}
+    assert resolver_clave("Universidad Austral", mapa) == ("RUT:81380500-6", True)
+    assert resolver_clave("UNIVERSIDAD AUSTRAL DE CHILE", mapa) == ("RUT:81380500-6", True)
+    assert resolver_clave("AUSTRAL BIOTECH S.A.", mapa)[0] == "NOMBRE:AUSTRAL BIOTECH S A"  # no se toca

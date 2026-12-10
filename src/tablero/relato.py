@@ -41,9 +41,19 @@ _ACENTOS = {
     "OCEANOGRAFICAS": "Oceanográficas", "GENOMICA": "Genómica", "FISICA": "Física", "QUIMICA": "Química",
     "MATEMATICA": "Matemática", "MATEMATICAS": "Matemáticas", "ECOLOGIA": "Ecología", "BIOLOGIA": "Biología",
     "ELECTRONICA": "Electrónica", "GEOFISICA": "Geofísica", "ASTROFISICA": "Astrofísica",
+    "BIOTECNOLOGIA": "Biotecnología", "BIOTECNOLOGICA": "Biotecnológica", "BIOTECNOLOGICO": "Biotecnológico",
+    "CONSERVACION": "Conservación", "ACUSTICA": "Acústica", "TECNOLOGIA": "Tecnología", "TECNOLOGICO": "Tecnológico",
+    "OCEANOGRAFIA": "Oceanografía", "AGRONOMICA": "Agronómica", "MEDICA": "Médica", "MEDICAS": "Médicas",
+    "CLINICA": "Clínica", "CIENTIFICA": "Científica", "QUIMICAS": "Químicas", "FISICAS": "Físicas",
+    "PUBLICA": "Pública", "ECONOMIA": "Economía", "GEOGRAFIA": "Geografía", "ARQUEOLOGIA": "Arqueología",
+    "MARIA": "María", "JOSE": "José", "PEREZ": "Pérez", "GONZALEZ": "González", "RIOS": "Ríos",
+    "ARAUCANIA": "Araucanía", "AYSEN": "Aysén", "NUBLE": "Ñuble",
 }
 _SIGLAS = {"INIA", "CECS", "CEAZA", "CIEP", "USACH", "UTEM", "INACH", "CONICYT", "ESO"}
-_MENORES = {"de", "la", "del", "y", "en", "los", "las", "el", "para"}
+_FORMAS = {"SPA": "SpA", "S.A.": "S.A.", "LTDA": "Ltda.", "LTDA.": "Ltda."}
+_MENORES = {"de", "la", "del", "y", "e", "en", "los", "las", "el", "para"}
+# Nombres propios que llevan el artículo en mayúscula («Universidad de La Frontera»).
+_ARTICULO_PROPIO = ("La Frontera", "La Serena", "Los Lagos", "Los Andes", "Las Condes", "La Araucanía", "Los Ríos")
 
 
 # ---------------------------------------------------------------- formato
@@ -64,13 +74,18 @@ def titular(nombre: str) -> str:
         limpia = re.sub(r"[^A-ZÑ-]", "", w)
         if re.fullmatch(r"\(.*\)", w) or w in _SIGLAS:
             palabras.append(w)
+        elif w in _FORMAS:
+            palabras.append(_FORMAS[w])
         elif limpia in _ACENTOS:
             palabras.append(w.replace(limpia, _ACENTOS[limpia]))
         elif i and w.lower() in _MENORES:
             palabras.append(w.lower())
         else:
             palabras.append(w[:1].upper() + w[1:].lower())
-    return " ".join(palabras).replace("de la Frontera", "de La Frontera").replace("de la Serena", "de La Serena")
+    texto = " ".join(palabras)
+    for propio in _ARTICULO_PROPIO:
+        texto = texto.replace(f"de {propio.lower().split()[0]} {propio.split()[1]}", f"de {propio}")
+    return texto
 
 
 # ---------------------------------------------------------------- entidades

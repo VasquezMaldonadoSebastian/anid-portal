@@ -17,7 +17,7 @@ Funciones puras, sin estado, cada una con su cifra de control en `docs/homologac
 | `moneda.py` | rótulos de moneda y montos: miles de pesos → pesos, euros aparte, notación científica de Excel | `rotulo_moneda()`, `a_pesos()`, `a_euros()`, `es_notacion_cientifica()`, `normalizar_montos()` |
 | `subdireccion.py` | subdirecciones de ANID a los valores canónicos del informe | `homologar_subdireccion()` |
 | `categorias.py` | sexo y tipo de beneficiario | `homologar_sexo()`, `homologar_tipo_beneficiario()` |
-| `institucion.py` | nombre normalizado y RUT: 1.749 nombres → 1.733 normalizados → 1.707 claves | `normalizar_nombre()`, `normalizar_rut()`, `resolver_clave()` |
+| `institucion.py` | nombre normalizado y RUT: 1.749 nombres → 1.733 normalizados → 1.706 claves (alias explícitos en `modelo/instituciones.py`) | `normalizar_nombre()`, `normalizar_rut()`, `resolver_clave()` |
 | `roles.py` | 65 rótulos de rol en Colaboración → 9 roles canónicos | `homologar_rol()` |
 | `metricas.py` | unidades de conteo (`filas`, `codigos`, `proyectos`) y su definición | `MEDIDAS`, `UNIDADES`, `definicion()` |
 

@@ -58,7 +58,8 @@ Tipografía: pila del sistema (`Segoe UI`, `Inter`, `system-ui`). Títulos 1,6 r
 - **Una sola unidad visible: proyectos** (par código · año). Filas y códigos se explican en «Cómo leer».
 - **Cinco pestañas**, cada una con un título que afirma algo (`explorar.py`); clic en una región o macrozona la
   filtra. Un solo «Cómo leer estas cifras» al final; a la vista sólo queda el aviso de 2026 cuando se incluye.
-- Tablas con `NumberColumn(format="localized")` y descarga CSV con punto y coma y coma decimal.
+- Tablas con punto de miles en **todas** las cifras («1.069») vía `Styler.format(relato.numero)`: la columna
+  sigue siendo numérica y ordena por valor. Descarga CSV con punto y coma y coma decimal.
 
 ## Reglas de presentación
 

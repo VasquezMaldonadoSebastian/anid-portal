@@ -192,7 +192,8 @@ def main() -> int:
             1_733,
             int(pr["institucion_normalizada"].nunique()),
         ),
-        Chequeo("hecho: claves de institución distintas", 1_707, int(pr["institucion_clave"].nunique())),
+        # 1.707 hasta el 09-12-2026: «UNIVERSIDAD AUSTRAL» (16 filas 2022) pasó a la clave de la UACh (ALIAS_INSTITUCION)
+        Chequeo("hecho: claves de institución distintas", 1_706, int(pr["institucion_clave"].nunique())),
         # la invariante que sostiene el ranking: un nombre nunca cae en dos claves
         Chequeo(
             "invariante: ningún nombre repartido entre dos claves",
