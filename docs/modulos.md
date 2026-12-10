@@ -47,16 +47,12 @@ R9 de `AGENTS.md` y `docs/modelo.md`.
 |---|---|
 | `app.py` | enrutador: página **Ficha** (portada) y página **Explorador** (`st.navigation`, arriba) |
 | `paginas/ficha.py` | la ficha de cualquier territorio o institución: referencia, período, cifras, resumen y 6 capítulos; la selección vive en la URL |
-| `paginas/explorador.py` | filtros en cascada del panel, las 5 pestañas y los avisos permanentes del pie (el tablero original) |
+| `paginas/explorador.py` | filtros arriba (macrozona, región, subdirección, programa, años, 2026), cuatro cifras y 5 pestañas (territorio, instituciones, evolución, colaboración, postulaciones) con títulos escritos desde las cifras, gráficos y tablas con descarga CSV; los filtros viven en la URL |
+| `explorar.py` | cálculos y frases del Explorador (puros, sin Streamlit): filtros, totales exactos por par código · año, repartos, pares de colaboración y tasas |
 | `relato.py` | cifras de una entidad en un período y las frases que las cuentan (puras, sin Streamlit; tono descriptivo) |
 | `graficos.py` | gráficos Altair de la ficha: líneas con el período sombreado, puntos pareados y barras con marca de referencia |
-| `datos.py` | carga `outputs/` (nunca los CSV crudos), filtra, mide la selección y arma la ficha |
+| `datos.py` | carga `outputs/` (nunca los CSV crudos) y `medida_global()` (totales sin doble conteo) |
 | `estilo.py` | tokens únicos de color, tipografía, unidades y componentes (tarjeta, aviso, cifra de la ficha, variación) |
-| `vistas/territorial.py` | panorama por macrozona y región, con la unidad de conteo elegible |
-| `vistas/institucional.py` | ranking con la cola larga declarada y concentración del top visible |
-| `vistas/serie.py` | serie anual con interruptor nominal / real |
-| `vistas/ficha.py` | una institución: montos nominales, años, instrumentos y regiones |
-| `vistas/red.py` | red de colaboración y embudo de postulaciones con la tasa por región |
 
 ## `scripts/` — puerta de entrada
 

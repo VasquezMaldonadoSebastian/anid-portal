@@ -18,7 +18,14 @@ from tablero.relato import numero
 FUENTE = '"Segoe UI", "Inter", system-ui, -apple-system, sans-serif'
 
 
+# Números de los ejes en formato chileno (Vega escribe «10,000»): miles con punto, sin decimales.
+EJE_CHILENO = "replace(format(datum.value, ',.0f'), regexp(',', 'g'), '.')"
+
+
 def _config(grafico: alt.Chart) -> alt.Chart:
+    # fit-x: el ancho se ajusta al contenedor y el alto pedido es el del área de datos (los ejes van
+    # aparte). Sin esto, Streamlit descuenta los ejes del alto y un gráfico de 3 barras se aplasta.
+    grafico = grafico.properties(autosize=alt.AutoSizeParams(type="fit-x", contains="padding"))
     return (
         grafico.configure(background="transparent", font=FUENTE, padding={"left": 4, "right": 8, "top": 6, "bottom": 4})
         .configure_view(stroke=None)
@@ -57,7 +64,7 @@ def lineas(
     ).encode(x=alt.X("a:Q", scale=alt.Scale(domain=list(dominio), nice=False, zero=False)), x2="b:Q")
     color = alt.Color("serie:N", scale=_escala(series), legend=alt.Legend() if len(series) > 1 else None)
     linea = alt.Chart(datos).mark_line(strokeWidth=2.2).encode(
-        x=x, y=alt.Y("valor:Q", title=titulo_y, axis=alt.Axis(tickCount=5)), color=color
+        x=x, y=alt.Y("valor:Q", title=titulo_y, axis=alt.Axis(tickCount=5, labelExpr=EJE_CHILENO)), color=color
     )
     # tooltip: una fila por año con el texto de cada serie ya formateado
     ancho = datos.pivot_table(index="anio", columns="serie", values="valor", aggfunc="first").reset_index()
@@ -113,19 +120,33 @@ def pares(datos: pd.DataFrame, nombre: str, referencia: str | None) -> alt.Chart
     return _config(alt.layer(*capas).properties(height=34 * len(orden)))
 
 
-def barras(datos: pd.DataFrame, etiqueta: str, referencia: str | None = None, seleccion: str | None = None) -> alt.Chart:
-    """Barras horizontales (columnas: nombre, valor, [proyectos], [referencia], [id]) en % del total.
+def barras(
+    datos: pd.DataFrame,
+    etiqueta: str,
+    referencia: str | None = None,
+    seleccion: str | None = None,
+    formato: Callable[[float], str] | None = None,
+    titulo_x: str = "% del total",
+    principal: Callable[[int, pd.Series], bool] | None = None,
+    linea: tuple[float, str] | None = None,
+) -> alt.Chart:
+    """Barras horizontales (columnas: nombre, valor, [proyectos], [referencia], [id]).
 
-    La primera barra va en `foco` y el resto en `contexto`; la referencia es una marca vertical.
-    Con `seleccion`, un clic en una barra devuelve su `id` (para saltar a esa ficha).
+    Por defecto `valor` es un % y la primera barra va en `foco` y el resto en `contexto`.
+    - `formato`: cómo escribir cada valor (por defecto «12,3%»).
+    - `principal(i, fila)`: qué barras van en `foco` (por ejemplo, la región filtrada).
+    - `referencia`: nombre de la entidad cuya columna `referencia` se marca con un trazo vertical.
+    - `linea`: (valor, texto) de una línea vertical común a todas las barras (p. ej. la tasa total).
+    - `seleccion`: un clic en una barra devuelve su `id`.
     """
     datos = datos.copy()
+    formato = formato or (lambda v: f"{numero(v, 1)}%")
     orden = list(datos["nombre"])
-    datos["_principal"] = [i == 0 for i in range(len(datos))]
+    datos["_principal"] = [principal(i, f) if principal else i == 0 for i, (_, f) in enumerate(datos.iterrows())]
     tiene_ref = referencia is not None and "referencia" in datos and datos["referencia"].notna().any()
     datos["x_etiqueta"] = datos[["valor", "referencia"]].max(axis=1) if tiene_ref else datos["valor"]
-    datos["etiqueta"] = datos["valor"].map(lambda v: f"{numero(v, 1)}%")
-    tooltip = [alt.Tooltip("nombre:N", title=etiqueta), alt.Tooltip("etiqueta:N", title="Del total")]
+    datos["etiqueta"] = datos["valor"].map(lambda v: "—" if pd.isna(v) else formato(v))
+    tooltip = [alt.Tooltip("nombre:N", title=etiqueta), alt.Tooltip("etiqueta:N", title="Valor" if titulo_x != "% del total" else "Del total")]
     if "proyectos" in datos:
         datos["proyectos_txt"] = datos["proyectos"].map(numero)
         tooltip.append(alt.Tooltip("proyectos_txt:N", title="Proyectos"))
@@ -135,7 +156,7 @@ def barras(datos: pd.DataFrame, etiqueta: str, referencia: str | None = None, se
     y = alt.Y("nombre:N", sort=orden, title=None, axis=alt.Axis(labelLimit=300, labelFontSize=13, labelOverlap=False))
     barra = alt.Chart(datos).mark_bar(cornerRadiusEnd=4, height=16, cursor="pointer" if seleccion else "default").encode(
         y=y,
-        x=alt.X("valor:Q", title="% del total", axis=alt.Axis(tickCount=6)),
+        x=alt.X("valor:Q", title=titulo_x, axis=alt.Axis(tickCount=6, labelExpr=EJE_CHILENO)),
         color=alt.condition("datum._principal", alt.value(COLOR["foco"]), alt.value(COLOR["contexto"])),
         tooltip=tooltip,
     )
@@ -147,4 +168,13 @@ def barras(datos: pd.DataFrame, etiqueta: str, referencia: str | None = None, se
     capas.append(
         alt.Chart(datos).mark_text(align="left", dx=7, fontSize=12, color=COLOR["tinta"]).encode(y=y, x="x_etiqueta:Q", text="etiqueta:N")
     )
-    return _config(alt.layer(*capas).properties(height=30 * len(orden)))
+    if linea is not None:
+        valor, texto = linea
+        regla = pd.DataFrame({"x": [valor], "texto": [texto]})
+        capas.append(alt.Chart(regla).mark_rule(color=COLOR["referencia"], strokeWidth=1.5).encode(x="x:Q", tooltip=[alt.Tooltip("texto:N", title="")]))
+        capas.append(
+            alt.Chart(regla).mark_text(align="left", dx=4, dy=-6, fontSize=12, color=COLOR["referencia"]).encode(
+                x="x:Q", y=alt.value(0), text="texto:N"
+            )
+        )
+    return _config(alt.layer(*capas).properties(height=max(70, 26 * len(orden))))

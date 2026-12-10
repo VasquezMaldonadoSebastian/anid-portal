@@ -50,6 +50,16 @@ Tipografía: pila del sistema (`Segoe UI`, `Inter`, `system-ui`). Títulos 1,6 r
   1982–2025 con el período elegido sombreado; la entidad en `foco` y la referencia en `referencia`;
   etiquetas y tooltips ya formateados en chileno (Vega formatea en inglés).
 
+## El Explorador
+
+- Mismo lenguaje que la Ficha: antetítulo, título grande, **filtros arriba** (no en un panel lateral) y una
+  línea «Mostrando: …» con «Limpiar filtros».
+- **Cuatro cifras** (proyectos, monto nominal, monto real, instituciones), medidas directo sobre la selección.
+- **Una sola unidad visible: proyectos** (par código · año). Filas y códigos se explican en «Cómo leer».
+- **Cinco pestañas**, cada una con un título que afirma algo (`explorar.py`); clic en una región o macrozona la
+  filtra. Un solo «Cómo leer estas cifras» al final; a la vista sólo queda el aviso de 2026 cuando se incluye.
+- Tablas con `NumberColumn(format="localized")` y descarga CSV con punto y coma y coma decimal.
+
 ## Reglas de presentación
 
 1. **Ningún número sin unidad**: cada tarjeta declara filas, códigos o proyectos.
