@@ -18,6 +18,14 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 
 ## Cambios
 
+### v0.8.1 (2026-12-10) — Pendientes del punto 5
+- **«UNIVERSIDAD AUSTRAL» es la UACh**: las 16 filas del histórico 2022 (todas en Los Ríos) toman la clave `RUT:81380500-6` vía `ALIAS_INSTITUCION` en `src/modelo/instituciones.py`. Claves de institución 1.707 → 1.706; `comparar-cortes.py` confirma que sólo cambian esas 16 filas (montos y regiones intactos).
+- **README público**: sin notas internas ni rutas personales; enlace al tablero, tabla de fuentes y licencias, uso local para Windows y otros sistemas.
+- **Licencia MIT** para el código (`LICENSE`); los datos siguen siendo CC0 de ANID.
+- **`pyproject.toml`**: dependencias declaradas (iguales a `requirements.txt`, que ahora incluye `altair`), licencia, URLs y versión 0.8.1.
+- **Tablas con punto de miles en todas las cifras** («1.069», también con cuatro dígitos) vía `Styler`, sin perder el orden numérico al ordenar por columna.
+- Nombres de instituciones: «de Los Lagos», «de Los Andes», «SpA», «Ltda.», conjunción «e» y tildes frecuentes.
+
 ### v0.8.0 (2026-12-10) — Explorador rediseñado con el lenguaje de la Ficha
 - El Explorador deja de ser el tablero de octubre: filtros arriba (macrozona, región acotada a la macrozona, subdirección, programa, años, 2026) que viven en la URL, cuatro cifras y cinco pestañas —territorio, instituciones, evolución, colaboración, postulaciones— con títulos escritos desde las cifras por `src/tablero/explorar.py`, gráficos Altair con tooltip (clic en región o macrozona filtra), tablas ordenables con descarga CSV y un solo «Cómo leer».
 - Una sola unidad visible (proyectos) y totales medidos directo sobre la selección: las reglas D19 (filtro que no filtra) y D20 (doble conteo) quedan cubiertas por la verificación del render.

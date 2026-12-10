@@ -47,7 +47,7 @@ ranking institucional salen de acá.
 | `area_ocde`, `disciplina`, `duracion_meses`, `tipo_beneficiario`, `sexo` | — | contexto de la ficha |
 | `institucion` | texto | nombre tal como llega (1.749 valores) |
 | `institucion_normalizada` | texto | 1.733 valores (sólo se unifican variantes de escritura) |
-| `institucion_clave` | texto | 1.707 claves: `RUT:…` si el RUT es deducible desde Colaboración, si no `NOMBRE:…` |
+| `institucion_clave` | texto | 1.706 claves (1.707 hasta el alias de «Universidad Austral», 09-12-2026): `RUT:…` si el RUT es deducible desde Colaboración, si no `NOMBRE:…` |
 | `rut_deducido` | bool | la clave viene de un RUT inferido, no declarado en el histórico |
 | `region`, `macrozona` | texto | homologadas (0 sin clasificar); la macrozona se deriva de la región |
 | `moneda` | texto | `PESOS`, `MILES DE PESOS`, `EUROS`, `SIN MONTO` |
@@ -150,7 +150,7 @@ etiqueta. `tests/test_modelo_agregar.py` fija el comportamiento del agregador.
   identifica institución (85.958 de sus filas están `NO ADJUDICADO` — 85.907 códigos — y 16.648
   `FUERA DE BASE`, ninguna con institución), así que la tasa se calcula por región y sólo sobre
   proyectos.
-- **Montos por institución como serie larga:** el histórico no declara RUT, así que la clave de 1.707
+- **Montos por institución como serie larga:** el histórico no declara RUT, así que la clave de 1.706
   instituciones es una reconstrucción por nombre + RUT deducido; las 21 colisiones homónimas se
   reportan, no se resuelven.
 - **Becas sumadas al hecho:** son universos distintos (personas vs proyectos) y comparten 92% con

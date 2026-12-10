@@ -12,7 +12,7 @@
 | explorador: proyectos = pares distintos del modelo | OK | 19.493 vs 19.493 |
 | explorador: monto nominal = suma del modelo | OK | $2,85 billones |
 | explorador: monto real = suma del modelo | OK | $1,87 billones |
-| explorador: instituciones = claves del modelo | OK | 698 |
+| explorador: instituciones = claves del modelo | OK | 697 |
 | explorador: el título de Territorio es el de explorar.py | OK | Metropolitana ejecuta el 52% de los proyectos del país en 2016–2025, seguida de Valparaíso (12%). |
 | explorador: 2026 apagado al abrir | OK |  |
 | explorador: con 2026 el total sube y se avisa | OK | 21.084 vs 21.084 |

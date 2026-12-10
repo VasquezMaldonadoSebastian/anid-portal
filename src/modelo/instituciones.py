@@ -34,6 +34,15 @@ def mapa_nombre_a_rut(colaboracion: pd.DataFrame) -> dict[str, str]:
     return dict(d.groupby("nombre")["rut"].agg(lambda s: s.mode().iloc[0]))
 
 
+# Nombres abreviados que son, sin ambigüedad, otra institución ya conocida. Cada alias está
+# verificado contra el dato, no adivinado: se agregan uno a uno y con su evidencia.
+ALIAS_INSTITUCION = {
+    # 16 filas del histórico 2022 (FONDEF, PCI…), todas ejecutadas en Los Ríos: es la UACh con el
+    # nombre truncado. Sin el alias quedaban como una institución aparte (NOMBRE:UNIVERSIDAD AUSTRAL).
+    "UNIVERSIDAD AUSTRAL": "UNIVERSIDAD AUSTRAL DE CHILE",
+}
+
+
 def resolver_clave(
     nombre: str, mapa: dict[str, str], rut: str | None = None
 ) -> tuple[str, bool]:
@@ -42,6 +51,7 @@ def resolver_clave(
     if r:
         return clave_institucion(nombre, r), False
     n = normalizar_nombre(nombre)
+    n = ALIAS_INSTITUCION.get(n, n)
     if n in mapa:
         return clave_institucion(nombre, mapa[n]), True
     return clave_institucion(nombre, None), False

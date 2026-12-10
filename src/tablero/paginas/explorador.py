@@ -100,9 +100,15 @@ def titulo(texto: str, bajada: str = "") -> None:
 
 
 def tabla(df: pd.DataFrame, nombre: str, columnas: dict, alto: int | None = None) -> None:
-    """Tabla con números en formato local y su descarga en CSV (punto y coma, coma decimal)."""
-    config = {c: st.column_config.NumberColumn(c, format="localized") for c, es_num in columnas.items() if es_num}
-    st.dataframe(df[list(columnas)], hide_index=True, width="stretch", column_config=config, height=alto or "auto")
+    """Tabla en formato chileno y su descarga en CSV (punto y coma, coma decimal).
+
+    `columnas`: nombre → False si es texto, o la cantidad de decimales si es número. Los números se
+    muestran con punto de miles en todos los casos («1.069», también con cuatro cifras), pero la
+    columna sigue siendo numérica: ordenar por ella ordena por el valor, no por el texto.
+    """
+    vista = df[list(columnas)]
+    formatos = {c: (lambda v, d=dec: numero(v, d)) for c, dec in columnas.items() if dec is not False}
+    st.dataframe(vista.style.format(formatos, na_rep="—"), hide_index=True, width="stretch", height=alto or "auto")
     st.download_button(
         "Descargar CSV", df[list(columnas)].to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig"),
         file_name=f"anid-{nombre}.csv", mime="text/csv", key=f"csv_{nombre}",
@@ -256,7 +262,7 @@ def main() -> None:
             st.caption("Macrozonas según ANID: Coquimbo en Centro, O'Higgins en Centro Sur y la RM aparte.")
         t = _montos_en(regs).assign(pct=regs["pct"].round(1), Región=[X.nombre_region(r) for r in regs["region"]], Macrozona=[MACROZONA.get(m, m) for m in regs["macrozona"]])
         t = t.rename(columns={"proyectos": "Proyectos", "pct": "% " + ("de la macrozona" if f.macrozona else "del país"), "nominal": "Monto nominal (millones)", "real": f"Monto real (millones de {meta['deflactores']['base']})"})
-        tabla(t.sort_values("Proyectos", ascending=False), "regiones", {"Región": False, "Macrozona": False, "Proyectos": True, t.columns[t.columns.str.startswith("% ")][0]: True, "Monto nominal (millones)": True, f"Monto real (millones de {meta['deflactores']['base']})": True})
+        tabla(t.sort_values("Proyectos", ascending=False), "regiones", {"Región": False, "Macrozona": False, "Proyectos": 0, t.columns[t.columns.str.startswith("% ")][0]: 1, "Monto nominal (millones)": 0, f"Monto real (millones de {meta['deflactores']['base']})": 0})
 
     # -------- instituciones
     with pestanas[1]:
@@ -285,7 +291,7 @@ def main() -> None:
             t = t[t["institucion"].str.contains(buscar, case=False, regex=False)]
         t = t.rename(columns={"institucion": "Institución", "proyectos": "Proyectos", "pct": "% del total", "nominal": "Monto nominal (millones)", "real": f"Monto real (millones de {meta['deflactores']['base']})"})
         st.caption(f"{numero(len(t))} instituciones" + (" que coinciden con la búsqueda." if buscar else "."))
-        tabla(t, "instituciones", {"Institución": False, "Proyectos": True, "% del total": True, "Monto nominal (millones)": True, f"Monto real (millones de {meta['deflactores']['base']})": True}, alto=420)
+        tabla(t, "instituciones", {"Institución": False, "Proyectos": 0, "% del total": 1, "Monto nominal (millones)": 0, f"Monto real (millones de {meta['deflactores']['base']})": 0}, alto=420)
 
     # -------- evolución
     with pestanas[2]:
@@ -326,7 +332,7 @@ def main() -> None:
                 **{"Institución A": lambda d: [titular(nombres.get(k, k)) for k in d["a"]],
                    "Institución B": lambda d: [titular(nombres.get(k, k)) for k in d["b"]]}
             ).rename(columns={"proyectos": "Proyectos en común"})
-            tabla(t, "colaboracion", {"Institución A": False, "Institución B": False, "Proyectos en común": True}, alto=420)
+            tabla(t, "colaboracion", {"Institución A": False, "Institución B": False, "Proyectos en común": 0}, alto=420)
         with der:
             st.markdown("**Instituciones con más socios distintos**")
             so = X.socios(pe).head(12)

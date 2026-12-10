@@ -38,7 +38,7 @@
 | becas: mujeres | 9.019 | 9.019 | OK |
 | hecho: nombres de institución distintos | 1.749 | 1.749 | OK |
 | hecho: nombres normalizados distintos | 1.733 | 1.733 | OK |
-| hecho: claves de institución distintas | 1.707 | 1.707 | OK |
+| hecho: claves de institución distintas | 1.706 | 1.706 | OK |
 | invariante: ningún nombre repartido entre dos claves | 0 | 0 | OK |
 | dim institución: claves del hecho presentes en la dimensión | 0 | 0 | OK |
 | dim institución: nombres homónimos repartidos en claves distintas | 21 | 21 | OK |
@@ -60,17 +60,17 @@
 | `colaboracion` | 33.731 |
 | `postulaciones` | 139.517 |
 | `becas` | 19.288 |
-| `dim_institucion` | 6.094 |
+| `dim_institucion` | 6.093 |
 | `tasa_region` | 174 |
 | `agg_region` | 1.820 |
-| `agg_institucion` | 7.674 |
+| `agg_institucion` | 7.672 |
 | `agg_programa` | 1.119 |
 
 ## Metadatos del corte que alimenta el pie del tablero
 
 ```json
 {
-  "generado": "2026-12-10 15:40 (hora Chile)",
+  "generado": "2026-12-10 15:57 (hora Chile)",
   "corte": {
     "fecha": "2026-12-09 11:35 (hora Chile)",
     "sha256_manifiesto": "e08de9a42973104fadfa001e36517bc15ae37f004890ac39f50b261f4e74fd22"
@@ -89,17 +89,17 @@
     "colaboracion": 33731,
     "postulaciones": 139517,
     "becas": 19288,
-    "dim_institucion": 6094,
+    "dim_institucion": 6093,
     "tasa_region": 174,
     "agg_region": 1820,
-    "agg_institucion": 7674,
+    "agg_institucion": 7672,
     "agg_programa": 1119
   },
   "hecho": {
     "filas": 49014,
     "codigos": 48707,
     "pares_codigo_anio": 48835,
-    "instituciones_clave": 1707,
+    "instituciones_clave": 1706,
     "instituciones_homonimas": 21,
     "montos_en_notacion_cientifica": 1
   },
