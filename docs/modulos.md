@@ -65,6 +65,7 @@ R9 de `AGENTS.md` y `docs/modelo.md`.
 | `construir-modelo.py` | `data/crudo/` → `outputs/` (incluye `fichas.json`) |
 | `exportar-fichas.py` | `outputs/*.parquet` → `outputs/fichas.json`, sin datos crudos: la ficha para cualquier otro portal |
 | `comparar-cortes.py` | qué cambió ANID entre dos cortes, fila por fila → `docs/evidencia/cambios-corte.md` |
+| `publicar-tablero.py` | deja `master` igual a su lista `PUBLICAR` (sólo el tablero y sus datos) desde la rama `pipeline` |
 | `vigilar-anid.py` | ¿publicó ANID algo después de nuestro corte? (compara con `config/corte-anid.json`) |
 | `validar-modelo.py` | 45 cifras de control → `docs/evidencia/validacion-modelo.md` |
 | `verificar-render.py` | ejecuta la Ficha y el Explorador con `AppTest` y verifica el render → `docs/evidencia/render-tablero.md` |

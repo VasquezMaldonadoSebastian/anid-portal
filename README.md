@@ -6,6 +6,10 @@ o institución de Chile, construido sobre los repositorios públicos de
 
 **Tablero publicado:** <https://dashboardanid.streamlit.app/>
 
+> **Esta es la rama `pipeline`**: el proyecto completo (homologación, modelo, scripts, tests, documentación y
+> evidencia). La rama `master` es la vitrina del portafolio y contiene **sólo lo necesario para ejecutar el
+> tablero**; se genera desde aquí con `py -3.11 scripts/publicar-tablero.py` (ver «Despliegue»).
+
 ## Qué ofrece
 
 - **Ficha** (portada): elige el país, una macrozona, una de las 16 regiones o una de las 87
@@ -79,9 +83,18 @@ es un problema del pipeline: no se actualiza la cifra, se investiga.
 
 ## Despliegue
 
-Streamlit Community Cloud, rama `master`, archivo principal `src/tablero/app.py`. `outputs/*.parquet`,
-`outputs/_meta.json` y `outputs/fichas.json` (~4,6 MB) se versionan para que la nube no regenere el
-modelo. Los tests y la vigilancia de ANID corren en local.
+Streamlit Community Cloud despliega la rama `master`, archivo principal `src/tablero/app.py`. `master` no se
+edita a mano: después de trabajar y verificar en `pipeline` (tests, validador, render),
+
+```bash
+py -3.11 scripts/publicar-tablero.py     # deja master igual a la lista PUBLICAR del script
+git push origin master                   # Streamlit Cloud redespliega
+```
+
+El script copia sólo el tablero, las tablas que lee (`proyectos`, `colaboracion`, `postulaciones`,
+`_meta.json`, `fichas.json`), `.streamlit/`, la licencia y lo que está en `publicacion/` (README del
+portafolio, `requirements.txt` mínimo y capturas). Lo que no está en la lista se borra de `master`.
+Los tests y la vigilancia de ANID corren en local, en esta rama.
 
 ## Estructura
 

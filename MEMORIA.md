@@ -18,6 +18,10 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 
 ## Cambios
 
+### v0.9.0 (2026-12-13) — `master` como vitrina del portafolio, `pipeline` como proyecto completo
+- **Rama `pipeline`**: todo el proyecto (esta rama). **Rama `master`**: sólo lo necesario para ejecutar el tablero, para el portafolio de ciencia de datos.
+- `scripts/publicar-tablero.py` deja `master` exactamente igual a su lista `PUBLICAR` (en un `git worktree` temporal, sin tocar la carpeta de trabajo): 8 archivos de `src/tablero/`, las 3 tablas que el tablero lee + `_meta.json` + `fichas.json`, `.streamlit/`, `LICENSE` y `publicacion/` (README de portafolio con «Cómo se construyó», `requirements.txt` mínimo, `.gitignore` y dos capturas).
+
 ### v0.8.1 (2026-12-10) — Pendientes del punto 5
 - **«UNIVERSIDAD AUSTRAL» es la UACh**: las 16 filas del histórico 2022 (todas en Los Ríos) toman la clave `RUT:81380500-6` vía `ALIAS_INSTITUCION` en `src/modelo/instituciones.py`. Claves de institución 1.707 → 1.706; `comparar-cortes.py` confirma que sólo cambian esas 16 filas (montos y regiones intactos).
 - **README público**: sin notas internas ni rutas personales; enlace al tablero, tabla de fuentes y licencias, uso local para Windows y otros sistemas.
@@ -102,6 +106,7 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 | 2026-10-09 | **Alcance completo**: territorial + red de colaboración + embudo de postulaciones + ficha de institución | ≈20 h de trabajo; incluye los abstracts FONDECYT |
 | 2026-10-09 | **Montos**: nominales en la ficha de institución y reales (UF/IPC) en la serie temporal | Requiere tabla de deflactores anuales con fuente citada (Tarea 2.6) |
 | 2026-10-09 | Las **1.591 filas con fallo 2026** quedan filtrables pero **apagadas por defecto**, con aviso en el pie | No contaminan los totales por defecto ni desaparecen del tablero |
+| 2026-12-13 | **`master` = sólo el tablero** (vitrina del portafolio); el proyecto completo vive en la rama `pipeline` | `master` no se edita a mano: se publica con `scripts/publicar-tablero.py` desde `pipeline` |
 | 2026-12-09 | **Portada = Ficha universal** (prototipo aprobado tras descartar una tesis narrativa fija): el tablero sirve para cualquier región, zona o institución, con textos descriptivos generados desde las cifras | El Explorador queda como segunda página; `fichas.json` se versiona y sirve como exportación |
 | 2026-12-09 | **GitHub sólo guarda el repositorio**: sin GitHub Actions; tests y vigilancia de ANID corren en local; el tablero se despliega en Streamlit Community Cloud desde `master` | Todo flujo automático nuevo se diseña como script local, no como workflow |
 | 2026-10-09 | **Deflactores del Banco Mundial** (`FP.CPI.TOTL`, IPC anual de Chile, base 2010) en vez de `mindicador.cl` | Serie completa 1980→2025, citable y reproducible con una URL; la UF por año llegaba incompleta |
