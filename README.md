@@ -93,7 +93,7 @@ git push origin master                   # Streamlit Cloud redespliega
 
 El script copia sólo el tablero, las tablas que lee (`proyectos`, `colaboracion`, `postulaciones`,
 `_meta.json`, `fichas.json`), `.streamlit/`, la licencia y lo que está en `publicacion/` (README del
-portafolio, `requirements.txt` mínimo y capturas). Lo que no está en la lista se borra de `master`.
+portafolio y `requirements.txt` mínimo). Lo que no está en la lista se borra de `master`.
 Los tests y la vigilancia de ANID corren en local, en esta rama.
 
 ## Estructura

@@ -7,8 +7,6 @@ Tablero interactivo sobre los datos abiertos de la Agencia Nacional de Investiga
 
 **▶ Ver el tablero:** <https://dashboardanid.streamlit.app/>
 
-![Ficha de la Región del Biobío comparada con el país](capturas/ficha.png)
-
 ## Qué se puede hacer
 
 - **Ficha** — elige el país, una de las 6 macrozonas, una de las 16 regiones o una de las 87 instituciones con
@@ -17,8 +15,6 @@ Tablero interactivo sobre los datos abiertos de la Agencia Nacional de Investiga
   cuyos títulos se **escriben solos desde los datos**, en tono descriptivo. La URL guarda la selección.
 - **Explorador** — todos los proyectos con filtros que se combinan (macrozona, región, subdirección, programa,
   años): territorio, instituciones, evolución, red de colaboración y postulaciones, con tablas descargables.
-
-![Explorador con el reparto territorial](capturas/explorador.png)
 
 ## Cómo se construyó
 

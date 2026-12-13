@@ -20,7 +20,7 @@ github.com/ANID-GITHUB ──clone──> data/crudo/ ──src/homologacion─�
 
 ### v0.9.0 (2026-12-13) — `master` como vitrina del portafolio, `pipeline` como proyecto completo
 - **Rama `pipeline`**: todo el proyecto (esta rama). **Rama `master`**: sólo lo necesario para ejecutar el tablero, para el portafolio de ciencia de datos.
-- `scripts/publicar-tablero.py` deja `master` exactamente igual a su lista `PUBLICAR` (en un `git worktree` temporal, sin tocar la carpeta de trabajo): 8 archivos de `src/tablero/`, las 3 tablas que el tablero lee + `_meta.json` + `fichas.json`, `.streamlit/`, `LICENSE` y `publicacion/` (README de portafolio con «Cómo se construyó», `requirements.txt` mínimo, `.gitignore` y dos capturas).
+- `scripts/publicar-tablero.py` deja `master` exactamente igual a su lista `PUBLICAR` (en un `git worktree` temporal, sin tocar la carpeta de trabajo): 8 archivos de `src/tablero/`, las 3 tablas que el tablero lee + `_meta.json` + `fichas.json`, `.streamlit/`, `LICENSE` y `publicacion/` (README de portafolio con «Cómo se construyó», `requirements.txt` mínimo y `.gitignore`; sin capturas, por decisión del usuario).
 
 ### v0.8.1 (2026-12-10) — Pendientes del punto 5
 - **«UNIVERSIDAD AUSTRAL» es la UACh**: las 16 filas del histórico 2022 (todas en Los Ríos) toman la clave `RUT:81380500-6` vía `ALIAS_INSTITUCION` en `src/modelo/instituciones.py`. Claves de institución 1.707 → 1.706; `comparar-cortes.py` confirma que sólo cambian esas 16 filas (montos y regiones intactos).

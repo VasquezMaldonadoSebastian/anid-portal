@@ -5,8 +5,7 @@ Uso (desde la rama `pipeline`, con el árbol limpio):
     py -3.11 scripts/publicar-tablero.py --rama publicar-x    # o en una rama nueva creada desde master
     git push origin master                                    # y Streamlit Cloud redespliega
 
-`master` es la vitrina: el tablero, los datos procesados que lee, el README del portafolio, las capturas y
-la licencia. Todo lo demás (homologación, modelo, scripts, tests, documentación y evidencia) vive en esta
+`master` es la vitrina: el tablero, los datos procesados que lee, el README del portafolio y la licencia. Todo lo demás (homologación, modelo, scripts, tests, documentación y evidencia) vive en esta
 rama `pipeline`. El script deja `master` EXACTAMENTE igual a la lista de abajo: lo que no está en ella se
 borra de `master`, así nada viejo queda colgando.
 
@@ -45,8 +44,6 @@ PUBLICAR: list[tuple[str, str]] = [
     ("publicacion/README.md", "README.md"),
     ("publicacion/requirements.txt", "requirements.txt"),
     ("publicacion/gitignore", ".gitignore"),
-    ("publicacion/capturas/ficha.png", "capturas/ficha.png"),
-    ("publicacion/capturas/explorador.png", "capturas/explorador.png"),
 ]
 
 
