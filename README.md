@@ -1,110 +1,80 @@
 # ANID-Portal
 
-Tablero de los **proyectos adjudicados por ANID** (ex CONICYT, 1982 → hoy) para cualquier territorio
-o institución de Chile, construido sobre los repositorios públicos de
-[`ANID-GITHUB`](https://github.com/ANID-GITHUB).
+**¿Cuánta ciencia financia ANID en cada región, macrozona o universidad de Chile, y cómo ha cambiado desde 1982?**
 
-**Tablero publicado:** <https://dashboardanid.streamlit.app/>
+Tablero interactivo sobre los datos abiertos de la Agencia Nacional de Investigación y Desarrollo (ex CONICYT):
+49 mil registros de proyectos adjudicados, 139 mil postulaciones y 34 mil vínculos de colaboración entre instituciones.
 
-## Qué ofrece
+**▶ Ver el tablero:** <https://dashboardanid.streamlit.app/>
 
-- **Ficha** (portada): elige el país, una macrozona, una de las 16 regiones o una de las 87
-  instituciones con historia suficiente; compárala con otra y elige el período. Las cifras, el resumen
-  y los títulos de los seis capítulos se escriben solos desde los datos, en tono descriptivo. La URL
-  guarda la selección para compartirla.
-- **Explorador**: todos los proyectos con filtros que se combinan (macrozona, región, subdirección,
-  programa, años) en cinco pestañas: territorio, instituciones, evolución, colaboración y
-  postulaciones. Tablas con descarga CSV.
-- **`outputs/fichas.json`**: las mismas fichas listas para cualquier otro portal (un observatorio
-  regional, el sitio de una universidad, un gobierno regional), sin necesidad de Python. La estructura
-  está documentada en [`src/modelo/fichas.py`](src/modelo/fichas.py).
+![Ficha de la Región del Biobío comparada con el país](capturas/ficha.png)
 
-Todas las cifras declaran su unidad (**proyecto** = código adjudicado en un año), los montos se muestran
-en pesos de cada año y en pesos reales de 2010 (IPC del Banco Mundial), y cada corte queda trazado con
-la fecha de publicación de ANID y el sha256 de sus archivos.
+## Qué se puede hacer
 
-## Datos
+- **Ficha** — elige el país, una de las 6 macrozonas, una de las 16 regiones o una de las 87 instituciones con
+  historia suficiente; compárala con otra y elige el período. Cuatro cifras con su variación, un resumen y seis
+  capítulos (evolución, áreas OCDE, instrumentos, quién ejecuta, liderazgo femenino, tasa de adjudicación)
+  cuyos títulos se **escriben solos desde los datos**, en tono descriptivo. La URL guarda la selección.
+- **Explorador** — todos los proyectos con filtros que se combinan (macrozona, región, subdirección, programa,
+  años): territorio, instituciones, evolución, red de colaboración y postulaciones, con tablas descargables.
 
-| Fuente | Qué aporta | Licencia |
-|---|---|---|
-| `Historico-de-Proyectos-Adjudicados` | proyectos adjudicados 1982 → hoy (+ Milenio) | CC0-1.0 |
-| `Colaboracion_Institucional` | instituciones asociadas a cada proyecto, con RUT | CC0-1.0 |
-| `Postulaciones` | postulaciones 2016 → 2025 (tasa de adjudicación) | CC0-1.0 |
-| `Becas`, `Palabras_claves` | becas y palabras clave | CC0-1.0 |
-| `FONDECYT-Abstracts` | resúmenes de proyectos | sin licencia declarada: **no se usa** |
+![Explorador con el reparto territorial](capturas/explorador.png)
 
-El tablero sólo lee el modelo curado de `outputs/` (versionado); los datos crudos se descargan con un
-script y no se versionan. Las reglas de homologación (región, macrozona, moneda, institución, roles) y
-los hallazgos del dato están en [`docs/homologacion.md`](docs/homologacion.md) y
-[`docs/datos.md`](docs/datos.md).
+## Cómo se construyó
 
-## Uso local
+El tablero es la última capa de un pipeline de datos que vive en la rama
+[`pipeline`](https://github.com/VasquezMaldonadoSebastian/anid-portal/tree/pipeline) (código, tests y evidencia).
+Lo principal:
 
-Requiere Python 3.11. En Windows los comandos usan el lanzador `py -3.11`; en otros sistemas,
-`python3.11`. `gh` (GitHub CLI) sólo se necesita para descargar el corte.
+- **Ingesta y trazabilidad.** 8 repositorios públicos de [ANID-GITHUB](https://github.com/ANID-GITHUB), 13 archivos
+  CSV y 306.390 filas, descargados por script. Cada corte queda identificado por la fecha de publicación de ANID y
+  el sha256 de cada archivo.
+- **Homologación.** ANID escribe la misma región de cuatro formas según la época (24 rótulos → 16 regiones), mezcla
+  montos en miles de pesos, euros y notación científica de Excel (`2E+05`), y nombra a una misma institución de
+  varias maneras. Las instituciones se unifican por RUT cruzando con la base de colaboración: 1.749 nombres →
+  1.706 claves. Todas las reglas son código versionado y testeado, no una planilla.
+- **Modelo curado.** Unidad de conteo explícita (49.014 filas ≠ 48.707 códigos ≠ 48.835 proyectos), montos
+  nominales y reales con el IPC anual del Banco Mundial (base 2010), y un exportador de fichas en JSON para que
+  otros portales consuman los mismos indicadores.
+- **Calidad.** 45 cifras de control contra el dato crudo, 181 tests de reglas y una auditoría independiente que
+  encontró cinco defectos reales, todos corregidos con su test: un filtro que no filtraba, totales que contaban
+  dos veces los proyectos multirregionales, un monto mil veces menor por la notación científica, entre otros.
+- **Vigilancia de la fuente.** Al comparar cortes se detectó que ANID corrigió en octubre de 2026 montos que venían
+  **multiplicados por 10** (InES Género 2024: de $4.168 a $417 millones por proyecto; −$17.329 millones en el total
+  nacional). Un script avisa cuando ANID publica y otro lista qué cambió, fila por fila.
+- **Narrativa desde los datos.** Los títulos de la Ficha y del Explorador se generan desde las cifras y hay tests
+  que impiden calificativos («mejor», «rezago»): el tablero describe, no juzga.
 
-```bash
-python -m pip install -r requirements.txt
+## Ejecutar localmente
 
-# levantar el tablero con el modelo ya versionado
-py -3.11 -m streamlit run src/tablero/app.py
-
-# tests de reglas (los que necesitan datos crudos se saltan si no están)
-py -3.11 -m pytest tests/
-```
-
-Para reconstruir todo desde los datos de ANID:
+Requiere Python 3.11.
 
 ```bash
-bash scripts/refrescar-corte.sh           # descarga los repositorios + manifiesto con sha256
-py -3.11 scripts/construir-modelo.py      # data/crudo/ -> outputs/ (incluye fichas.json)
-py -3.11 scripts/validar-modelo.py        # 45 cifras de control -> docs/evidencia/
-py -3.11 scripts/verificar-render.py      # ejecuta las dos páginas con AppTest -> docs/evidencia/
+pip install -r requirements.txt
+streamlit run src/tablero/app.py
 ```
 
-## Cuando ANID publica un corte nuevo
-
-```bash
-py -3.11 scripts/vigilar-anid.py          # ¿publicó ANID algo después de nuestro corte?
-bash scripts/refrescar-corte.sh
-py -3.11 scripts/construir-modelo.py
-py -3.11 scripts/comparar-cortes.py       # qué cambió, fila por fila -> docs/evidencia/cambios-corte.md
-py -3.11 -m pytest tests/ -m corte        # qué cifras del acta del corte se movieron
-py -3.11 scripts/validar-modelo.py
-```
-
-Si `comparar-cortes.py` explica los desvíos, se actualizan las cifras marcadas `corte` (lista en
-`tests/conftest.py`) y las del validador, y se commitea `outputs/`. Un desvío que el informe no explica
-es un problema del pipeline: no se actualiza la cifra, se investiga.
-
-## Despliegue
-
-Streamlit Community Cloud, rama `master`, archivo principal `src/tablero/app.py`. `outputs/*.parquet`,
-`outputs/_meta.json` y `outputs/fichas.json` (~4,6 MB) se versionan para que la nube no regenere el
-modelo. Los tests y la vigilancia de ANID corren en local.
+El tablero lee sólo los datos ya procesados de `outputs/`. Para reconstruirlos desde ANID, ver la rama
+[`pipeline`](https://github.com/VasquezMaldonadoSebastian/anid-portal/tree/pipeline).
 
 ## Estructura
 
 ```text
-anid-portal/
-├── src/homologacion/  → reglas de normalización del dato de ANID
-├── src/modelo/        → modelo curado, deflactores y fichas
-├── src/tablero/       → app.py (enrutador), paginas/ (Ficha, Explorador), relato.py, explorar.py, graficos.py, estilo.py
-├── outputs/           → modelo curado que consume el tablero (parquet + _meta.json + fichas.json)
-├── scripts/           → descarga, manifiesto, modelo, validación, render, comparación y vigilancia
-├── tests/             → reglas (pytest) y acta del corte (pytest -m corte)
-├── config/            → deflactores (IPC) y publicación de ANID que entró al corte
-└── docs/              → datos, homologación, modelo, módulos y evidencia de cada verificación
+src/tablero/
+├── app.py            → entrada: dos páginas con st.navigation
+├── paginas/          → ficha.py y explorador.py
+├── relato.py         → cifras y frases de la Ficha (funciones puras)
+├── explorar.py       → cifras y frases del Explorador (funciones puras)
+├── graficos.py       → gráficos Altair (un eje por gráfico, formato chileno)
+├── estilo.py         → tokens de color, tipografía y componentes
+└── datos.py          → carga del modelo curado
+outputs/              → proyectos, colaboración y postulaciones (parquet), fichas.json y metadatos del corte
 ```
 
-## Documentación
+**Stack:** Python · pandas · Streamlit · Altair · Parquet · pytest (en `pipeline`).
 
-- [`docs/modelo.md`](docs/modelo.md): tablas, unidades de conteo, deflactores e invariantes
-- [`docs/modulos.md`](docs/modulos.md): referencia por módulo
-- [`DESIGN.md`](DESIGN.md): tokens y reglas de presentación
-- [`MEMORIA.md`](MEMORIA.md): historial de cambios y decisiones
+## Datos y licencia
 
-## Licencia
-
-El **código** se publica bajo licencia [MIT](LICENSE). Los **datos** son de ANID, publicados bajo
-CC0-1.0 en [`ANID-GITHUB`](https://github.com/ANID-GITHUB); este proyecto no es un producto oficial de ANID.
+Datos de ANID publicados bajo CC0-1.0 en [ANID-GITHUB](https://github.com/ANID-GITHUB); los resúmenes de FONDECYT,
+sin licencia declarada, no se usan. Este proyecto no es un producto oficial de ANID.
+Código bajo licencia [MIT](LICENSE).
